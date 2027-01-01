@@ -5,6 +5,7 @@ import IncomingCall from '../components/calls/IncomingCall'
 import OutgoingCall from '../components/calls/OutgoingCall'
 import { previewContacts } from '../fixtures/communicationPreview'
 import useOutgoingPreview from '../hooks/useOutgoingPreview'
+import useActiveCallPreview from '../hooks/useActiveCallPreview'
 import type { CallParticipant, CallPhase } from '../types/calls'
 
 function OutgoingPreview({ participant, onAnswer, onLeave }: {
@@ -14,6 +15,13 @@ function OutgoingPreview({ participant, onAnswer, onLeave }: {
 }) {
   const { status, simulate } = useOutgoingPreview(onAnswer)
   return <OutgoingCall participant={participant} status={status} onCancel={onLeave} onSimulate={simulate} />
+}
+
+function ActivePreview({ participant, onLeave }: { participant: CallParticipant; onLeave: () => void }) {
+  const call = useActiveCallPreview(participant)
+  return <ActiveCall participant={participant} durationSeconds={call.durationSeconds} audio={call.audio}
+    onToggleMute={call.toggleMute} onToggleSpeaker={call.toggleSpeaker}
+    onEnd={() => { call.end(); onLeave() }} />
 }
 
 export default function CallPreviewPage({ phase }: { phase: CallPhase }) {
@@ -36,7 +44,7 @@ export default function CallPreviewPage({ phase }: { phase: CallPhase }) {
       {phase === 'incoming' ? <IncomingCall participant={participant}
         onAccept={answer} onDecline={leave} /> : phase === 'outgoing'
         ? <OutgoingPreview key={participant.id} participant={participant} onAnswer={answer} onLeave={leave} />
-        : <ActiveCall participant={participant} onEnd={leave} />}
+        : <ActivePreview key={participant.id} participant={participant} onLeave={leave} />}
     </CallLayout>
   )
 }

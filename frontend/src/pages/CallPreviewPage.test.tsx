@@ -42,3 +42,20 @@ it('simulates an answer for the selected contact', async () => {
   expect(await screen.findByText('Simulated call connected')).toBeTruthy()
   expect(screen.getByRole('heading', { name: 'Diya Shah' })).toBeTruthy()
 })
+
+it('toggles preview audio controls and ends the active call', async () => {
+  render(<MemoryRouter initialEntries={['/call-preview/active/meera']}><AppRoutes /></MemoryRouter>)
+  const mute = await screen.findByRole('button', { name: 'Mute' })
+  const speaker = screen.getByRole('button', { name: 'Speaker' })
+  expect(screen.getByLabelText('Call duration').textContent).toBe('00:00')
+  fireEvent.click(mute)
+  fireEvent.click(speaker)
+  expect(mute.getAttribute('aria-pressed')).toBe('true')
+  expect(speaker.getAttribute('aria-pressed')).toBe('true')
+  fireEvent.click(mute)
+  expect(mute.getAttribute('aria-pressed')).toBe('false')
+
+  fireEvent.click(screen.getByRole('button', { name: 'End call' }))
+  expect(await screen.findByRole('heading', { name: 'Welcome, Ananya' })).toBeTruthy()
+  expect(screen.queryByLabelText('Call duration')).toBeNull()
+})

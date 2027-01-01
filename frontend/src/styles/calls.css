@@ -60,11 +60,42 @@
 .vg-call-dev > div { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
 .vg-call-dev .button--secondary { background: #203646; border-color: #54717e; color: #e9f5f3; }
 .vg-call-dev .button--secondary:hover { background: #314e5f; }
+.vg-active-call {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+  width: min(100%, 67rem);
+  align-self: center;
+  justify-self: center;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+.vg-active-timer { color: #e8f5f3; font-size: 1.15rem; font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.vg-active-waveform { width: min(100%, 19.5rem); color: #b6d4d7; font-size: .76rem; }
+.vg-active-waveform svg { width: 100%; height: 3.65rem; margin-block: .15rem; }
+.vg-active-waveform line { stroke: #75dac1; stroke-width: 4; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: vg-voice-wave 1.1s ease-in-out infinite alternate; }
+.vg-active-waveform line:nth-child(3n) { animation-delay: -.65s; }
+.vg-active-waveform line:nth-child(4n) { animation-delay: -.3s; }
+.vg-active-waveform[data-paused="true"] line { animation: none; opacity: .45; transform: scaleY(.32); }
+@keyframes vg-voice-wave { from { transform: scaleY(.55); } to { transform: scaleY(1); } }
+.vg-call-controls .vg-call-toggle { background: #263e50; border-color: #557889; }
+.vg-call-controls .vg-call-toggle:hover { background: #38576a; }
+.vg-call-controls .vg-call-toggle[aria-pressed="true"] { background: #075c52; border-color: #80cbb7; }
+.vg-active-protection { min-width: 0; border-top: 1px solid #577580; padding-block: .9rem; }
+.vg-active-protection h2 { display: flex; align-items: center; gap: .45rem; font-size: 1.05rem; }
+.vg-active-protection h2 svg { color: #adc5ca; flex-shrink: 0; }
+.vg-active-protection dl { display: grid; gap: .8rem; margin-top: .85rem; }
+.vg-active-protection dt { font-size: .88rem; }
+.vg-active-protection dd { margin-top: .15rem; color: #c1d1d5; font-size: .8rem; }
+@media (max-width: 760px) {
+  .vg-active-call { grid-template-columns: 1fr; max-width: 34rem; }
+}
 @media (max-width: 600px) {
   .vg-call-main { padding-top: 1rem; }
   .vg-call-portrait { width: 7.5rem; height: 7.5rem; }
   .vg-call-portrait .vg-contact-avatar { width: 5.75rem; height: 5.75rem; }
+  .vg-call-controls .vg-call-control { min-width: 5.25rem; padding-inline: .55rem; font-size: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .vg-call-portrait[data-ringing="true"]::after { animation: none; opacity: .45; }
+  .vg-active-waveform line { animation: none; }
 }

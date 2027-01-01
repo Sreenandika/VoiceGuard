@@ -8,6 +8,11 @@ export interface CallParticipant {
 export type CallPhase = 'incoming' | 'outgoing' | 'active'
 export type OutgoingPreviewState = 'connecting' | 'ringing' | 'declined' | 'unanswered'
 
+export interface AudioControls {
+  muted: boolean
+  speaker: boolean
+}
+
 export interface CallSession {
   session_id: string
   room_id: string
