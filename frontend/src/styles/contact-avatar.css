@@ -1,0 +1,7 @@
+.vg-contact-avatar { position: relative; display: inline-grid; place-items: center; flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #d8efe6; color: #1a5d4b; font-size: .78rem; font-weight: 750; }
+.vg-contact-avatar[data-tone="blue"] { background: #dcebf6; color: #244e72; }
+.vg-contact-avatar[data-tone="peach"] { background: #f8e7dc; color: #804a30; }
+.vg-contact-avatar[data-tone="violet"] { background: #eee5f7; color: #624882; }
+.vg-contact-avatar i { position: absolute; right: 0; bottom: 0; width: .7rem; height: .7rem; border: 2px solid white; border-radius: 50%; background: #6c7c86; }
+.vg-contact-avatar i[data-online="true"] { background: var(--color-brand); }
+.vg-contact-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }

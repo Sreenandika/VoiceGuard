@@ -1,0 +1,19 @@
+.vg-account-panel { max-width: 45rem; }
+.vg-profile-identity { display: flex; align-items: center; gap: .75rem; }
+.vg-profile-identity .vg-contact-avatar { width: 3.65rem; height: 3.65rem; font-size: 1rem; }
+.vg-profile-identity > div { min-width: 0; overflow-wrap: anywhere; }
+.vg-account-form { display: grid; gap: .9rem; margin-top: 1.25rem; }
+.vg-account-form input[type="file"] { height: auto; padding-block: .6rem; }
+.vg-account-form input::file-selector-button { margin-right: .55rem; color: var(--color-brand-dark); font-weight: 650; }
+.vg-settings { display: grid; max-width: 52rem; gap: 1rem; }
+.vg-settings-options { display: grid; gap: .25rem; margin-top: .4rem; }
+.vg-settings-options legend { color: var(--color-muted); font-size: .86rem; }
+.vg-settings-options label { display: flex; align-items: center; gap: .55rem; min-height: 2.5rem; font-size: .9rem; }
+.vg-settings-options input { width: 1rem; height: 1rem; accent-color: var(--color-brand); flex-shrink: 0; }
+.vg-settings-info { display: grid; gap: .65rem; font-size: .87rem; }
+.vg-settings-info dt { font-weight: 650; }
+.vg-settings-info dd { color: var(--color-muted); }
+.vg-account-actions { margin-top: .85rem; }
+.vg-audio-options { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .8rem; }
+.vg-audio-options label { display: grid; gap: .35rem; flex: 1 1 10rem; font-size: .86rem; font-weight: 650; }
+.vg-audio-options select { min-height: 2.75rem; padding-inline: .55rem; border: 1px solid var(--color-line); border-radius: .5rem; background: var(--color-canvas); color: var(--color-muted); cursor: not-allowed; }

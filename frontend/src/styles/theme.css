@@ -1,0 +1,24 @@
+:root { --vg-surface: #fff; --vg-page: #f9fbfa; --vg-field-border: #8ba39f; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #eef6f8;
+  --color-muted: #b6cbd2;
+  --color-canvas: #101e2a;
+  --color-line: #3a5261;
+  --color-brand-soft: #214641;
+  --color-brand-dark: #9ce5ce;
+  --color-danger: #ff9ea9;
+  --vg-surface: #182b3a;
+  --vg-page: #122332;
+  --vg-field-border: #729099;
+}
+
+:where([data-theme="dark"]) :focus-visible { outline-color: #91e3cd; }
+:where([data-theme="dark"]) .brand-mark { background: #c0efdf; color: #103d36; }
+:where([data-theme="dark"]) .button--primary:hover { background-color: #06594f; }
+:where([data-theme="dark"]) .button--secondary { background-color: var(--vg-surface); color: var(--color-ink); }
+:where([data-theme="dark"]) .button--secondary:hover { background-color: var(--color-canvas); }
+:where([data-theme="dark"]) .vg-warning-actions .vg-warning-dismiss { color: #472b14; background: #fff7e9; }
+:where([data-theme="dark"]) .vg-protection strong, :where([data-theme="dark"]) .vg-alert-icon { color: #f8c880; }
+:where([data-theme="dark"]) .vg-alert-icon[data-tone="high"] { color: var(--color-danger); }
