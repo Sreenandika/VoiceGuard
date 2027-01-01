@@ -12,6 +12,7 @@ const CommunicationLayout = import.meta.env.DEV ? lazy(() => import('../componen
 const DashboardPage = import.meta.env.DEV ? lazy(() => import('../pages/DashboardPage')) : null
 const ContactsPage = import.meta.env.DEV ? lazy(() => import('../pages/ContactsPage')) : null
 const HistoryPage = import.meta.env.DEV ? lazy(() => import('../pages/HistoryPage')) : null
+const AlertsPage = import.meta.env.DEV ? lazy(() => import('../pages/AlertsPage')) : null
 const CallPreviewPage = import.meta.env.DEV ? lazy(() => import('../pages/CallPreviewPage')) : null
 const CallPreviewHome = import.meta.env.DEV ? lazy(() => import('../pages/CallPreviewHome')) : null
 
@@ -34,6 +35,7 @@ export default function AppRoutes() {
         <Route path="dashboard" element={<DashboardPage />} />
         {ContactsPage && <Route path="contacts" element={<ContactsPage />} />}
         {HistoryPage && <Route path="history" element={<HistoryPage />} />}
+        {AlertsPage && <Route path="alerts" element={<AlertsPage />} />}
       </Route>}
       <Route element={<AppLayout />}>
         <Route path="system-status" element={<SystemStatus />} />

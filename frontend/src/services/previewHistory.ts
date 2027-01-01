@@ -3,6 +3,7 @@ import { sampleHistory } from '../fixtures/callHistoryPreview'
 import type { CallHistoryEntry } from '../types/history'
 
 let entries: readonly CallHistoryEntry[] = sampleHistory
+let reviewedAlerts: ReadonlySet<string> = new Set()
 const listeners = new Set<() => void>()
 
 function subscribe(listener: () => void) {
@@ -12,6 +13,16 @@ function subscribe(listener: () => void) {
 
 export function usePreviewHistory() {
   return useSyncExternalStore(subscribe, () => entries)
+}
+
+export function useReviewedPreviewAlerts() {
+  return useSyncExternalStore(subscribe, () => reviewedAlerts)
+}
+
+export function markPreviewAlertReviewed(alertId: string) {
+  if (reviewedAlerts.has(alertId)) return
+  reviewedAlerts = new Set(reviewedAlerts).add(alertId)
+  listeners.forEach((listener) => listener())
 }
 
 export function recordPreviewCall(entry: CallHistoryEntry) {

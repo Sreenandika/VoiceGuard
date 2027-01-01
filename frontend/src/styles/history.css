@@ -18,4 +18,6 @@
 .vg-record-subtitle { margin-top: .75rem; font-weight: 650; }
 .vg-record-detail > .muted { margin-top: .35rem; font-size: .85rem; }
 .vg-record-action, .vg-record-empty .button { margin-top: .85rem; }
+.vg-alert-icon { flex-shrink: 0; color: #a56114; }
+.vg-alert-icon[data-tone="high"] { color: var(--color-danger); }
 @media (max-width: 1020px) { .vg-record-grid { grid-template-columns: minmax(0, 1fr); } }
