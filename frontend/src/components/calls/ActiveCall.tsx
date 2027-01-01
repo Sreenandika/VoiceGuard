@@ -1,13 +1,17 @@
-import { Mic, MicOff, PhoneOff, ShieldOff, Volume2, VolumeX } from 'lucide-react'
+import { Mic, MicOff, PhoneOff, Volume2, VolumeX } from 'lucide-react'
 import Button from '../common/Button'
+import ProtectionPanel from '../warnings/ProtectionPanel'
 import type { AudioControls, CallParticipant } from '../../types/calls'
+import type { CallProtectionSnapshot } from '../../types/security'
 import CallParticipantDisplay from './CallParticipantDisplay'
 import PreviewWaveform from './PreviewWaveform'
 
-export default function ActiveCall({ participant, durationSeconds, audio, onToggleMute, onToggleSpeaker, onEnd }: {
+export default function ActiveCall({ participant, durationSeconds, audio, protection, preview, onToggleMute, onToggleSpeaker, onEnd }: {
   participant: CallParticipant
   durationSeconds: number
   audio: AudioControls
+  protection: CallProtectionSnapshot
+  preview?: boolean
   onToggleMute: () => void
   onToggleSpeaker: () => void
   onEnd: () => void
@@ -36,13 +40,7 @@ export default function ActiveCall({ participant, durationSeconds, audio, onTogg
           </Button>
         </div>
       </div>
-      <aside className="vg-active-protection" aria-labelledby="active-protection-title">
-        <h2 id="active-protection-title"><ShieldOff size={20} aria-hidden="true" /> VoiceGuard protection</h2>
-        <dl>
-          <div><dt>AI voice analysis</dt><dd>Unavailable</dd></div>
-          <div><dt>Scam language analysis</dt><dd>Unavailable</dd></div>
-        </dl>
-      </aside>
+      <ProtectionPanel snapshot={protection} preview={preview} onEnd={onEnd} />
     </section>
   )
 }

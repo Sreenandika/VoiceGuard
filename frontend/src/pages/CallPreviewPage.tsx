@@ -6,6 +6,7 @@ import OutgoingCall from '../components/calls/OutgoingCall'
 import { previewContacts } from '../fixtures/communicationPreview'
 import useOutgoingPreview from '../hooks/useOutgoingPreview'
 import useActiveCallPreview from '../hooks/useActiveCallPreview'
+import { unavailableProtection } from '../services/securityWarnings'
 import type { CallParticipant, CallPhase } from '../types/calls'
 
 function OutgoingPreview({ participant, onAnswer, onLeave }: {
@@ -20,7 +21,7 @@ function OutgoingPreview({ participant, onAnswer, onLeave }: {
 function ActivePreview({ participant, onLeave }: { participant: CallParticipant; onLeave: () => void }) {
   const call = useActiveCallPreview(participant)
   return <ActiveCall participant={participant} durationSeconds={call.durationSeconds} audio={call.audio}
-    onToggleMute={call.toggleMute} onToggleSpeaker={call.toggleSpeaker}
+    protection={unavailableProtection} preview onToggleMute={call.toggleMute} onToggleSpeaker={call.toggleSpeaker}
     onEnd={() => { call.end(); onLeave() }} />
 }
 
