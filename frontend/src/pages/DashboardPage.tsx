@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { ArrowDownLeft, ArrowUpRight, BellRing, Phone, PhoneMissed, Search, ShieldOff, Star } from 'lucide-react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import Button from '../components/common/Button'
 import ContactAvatar from '../components/common/ContactAvatar'
 import { previewCalls, previewContacts, previewProfile, previewWarnings } from '../fixtures/communicationPreview'
@@ -27,9 +27,12 @@ export default function DashboardPage() {
           <h1>Welcome, {previewProfile.firstName}</h1>
           <p className="muted">Your favourite contacts and recent call activity.</p>
         </div>
-        <Button onClick={() => { setChoosing(true); searchRef.current?.focus() }}>
-          <Phone size={17} aria-hidden="true" /> Start a Call
-        </Button>
+        <div className="button-row">
+          {import.meta.env.DEV && <Link className="button button--secondary" to="/call-preview">Call Preview</Link>}
+          <Button onClick={() => { setChoosing(true); searchRef.current?.focus() }}>
+            <Phone size={17} aria-hidden="true" /> Start a Call
+          </Button>
+        </div>
       </header>
       <section className="vg-workspace-search" aria-label="Find a contact">
         <label htmlFor="dashboard-search">Search contacts</label>

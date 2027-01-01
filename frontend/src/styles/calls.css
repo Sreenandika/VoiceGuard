@@ -60,6 +60,14 @@
 .vg-call-dev > div { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
 .vg-call-dev .button--secondary { background: #203646; border-color: #54717e; color: #e9f5f3; }
 .vg-call-dev .button--secondary:hover { background: #314e5f; }
+.vg-call-hub h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); }
+.vg-call-hub .vg-call-controls { margin-top: .5rem; }
+.vg-call-hub label, .vg-call-scenarios label { color: #c1dbd8; font-size: .85rem; font-weight: 650; }
+.vg-call-hub select, .vg-call-scenarios select { width: min(100%, 22rem); min-height: 2.75rem; padding: .5rem; border: 1px solid #668893; border-radius: .55rem; background: #203646; color: #e9f5f3; }
+.vg-call-scenarios { align-self: start; justify-self: center; width: min(100%, 67rem); }
+.vg-call-scenarios summary { color: #c1dbd8; cursor: pointer; font-size: .875rem; font-weight: 700; }
+.vg-call-scenarios p { margin-block: .6rem .5rem; color: #c1dbd8; font-size: .8rem; }
+.vg-call-scenarios label { display: block; margin-bottom: .35rem; }
 .vg-active-call {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);

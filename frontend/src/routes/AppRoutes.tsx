@@ -12,6 +12,7 @@ const CommunicationLayout = import.meta.env.DEV ? lazy(() => import('../componen
 const DashboardPage = import.meta.env.DEV ? lazy(() => import('../pages/DashboardPage')) : null
 const ContactsPage = import.meta.env.DEV ? lazy(() => import('../pages/ContactsPage')) : null
 const CallPreviewPage = import.meta.env.DEV ? lazy(() => import('../pages/CallPreviewPage')) : null
+const CallPreviewHome = import.meta.env.DEV ? lazy(() => import('../pages/CallPreviewHome')) : null
 
 export default function AppRoutes() {
   return (
@@ -21,6 +22,7 @@ export default function AppRoutes() {
       <Route path="register" element={<RegisterPage />} />
       <Route path="forgot-password" element={<ForgotPasswordPage />} />
       {CallPreviewPage && <Route element={<Suspense fallback={<p role="status">Loading call preview…</p>}><Outlet /></Suspense>}>
+        {CallPreviewHome && <Route path="call-preview" element={<CallPreviewHome />} />}
         <Route path="call-preview/incoming/:contactId" element={<CallPreviewPage phase="incoming" />} />
         <Route path="call-preview/outgoing/:contactId" element={<CallPreviewPage phase="outgoing" />} />
         <Route path="call-preview/active/:contactId" element={<CallPreviewPage phase="active" />} />

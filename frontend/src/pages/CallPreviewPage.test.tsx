@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, it } from 'vitest'
 import { MemoryRouter } from 'react-router'
 import AppRoutes from '../routes/AppRoutes'
@@ -58,4 +58,62 @@ it('toggles preview audio controls and ends the active call', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'End call' }))
   expect(await screen.findByRole('heading', { name: 'Welcome, Ananya' })).toBeTruthy()
   expect(screen.queryByLabelText('Call duration')).toBeNull()
+})
+
+it('opens the dashboard preview and uses the chosen incoming contact', async () => {
+  render(<MemoryRouter initialEntries={['/dashboard']}><AppRoutes /></MemoryRouter>)
+  fireEvent.click(await screen.findByRole('link', { name: 'Call Preview' }))
+  const contact = await screen.findByLabelText('Preview contact')
+  fireEvent.change(contact, { target: { value: 'zoya' } })
+  fireEvent.click(screen.getByRole('link', { name: 'Incoming call' }))
+  expect(await screen.findByRole('heading', { name: 'Zoya Khan' })).toBeTruthy()
+  expect(screen.getByText('Incoming voice call')).toBeTruthy()
+})
+
+it('switches preview analysis states and triggers each warning category', async () => {
+  render(<MemoryRouter initialEntries={['/call-preview/active/meera']}><AppRoutes /></MemoryRouter>)
+  fireEvent.click(await screen.findByText('Development controls'))
+  const scenario = screen.getByLabelText('Analysis scenario')
+  const panel = within(screen.getByRole('complementary', { name: 'VoiceGuard protection' }))
+  expect(panel.getAllByText('Waiting for speech')).toHaveLength(2)
+
+  for (const [value, label] of [
+    ['analyzing', 'Analyzing incoming audio'],
+    ['normal', 'No current risk indicators'],
+    ['insufficient', 'Insufficient audio'],
+    ['unavailable', 'Analysis unavailable'],
+  ]) {
+    fireEvent.change(scenario, { target: { value } })
+    expect(panel.getAllByText(label)).toHaveLength(2)
+    expect(panel.queryByRole('alert')).toBeNull()
+  }
+
+  for (const [value, title] of [
+    ['synthetic', 'Possible synthetic voice detected'],
+    ['otp', 'Sensitive information requested'],
+    ['transfer', 'Suspicious financial request'],
+    ['account', 'Potential impersonation attempt'],
+    ['remote', 'Remote access request detected'],
+    ['multiple', 'High-risk conversation detected'],
+  ]) {
+    fireEvent.change(scenario, { target: { value } })
+    expect(panel.getByRole('alert').textContent).toContain(title)
+  }
+  fireEvent.click(panel.getByRole('button', { name: 'Dismiss warning' }))
+  fireEvent.change(scenario, { target: { value: 'normal' } })
+  fireEvent.change(scenario, { target: { value: 'multiple' } })
+  expect(panel.queryByRole('alert')).toBeNull()
+
+  fireEvent.change(scenario, { target: { value: 'remote' } })
+  expect(panel.getByRole('alert').textContent).toContain('Remote access request detected')
+})
+
+it('ends the preview from the high-risk action only when clicked', async () => {
+  render(<MemoryRouter initialEntries={['/call-preview/active/meera']}><AppRoutes /></MemoryRouter>)
+  fireEvent.click(await screen.findByText('Development controls'))
+  fireEvent.change(screen.getByLabelText('Analysis scenario'), { target: { value: 'multiple' } })
+  expect(screen.getByRole('region', { name: 'Active call' })).toBeTruthy()
+  const panel = within(screen.getByRole('complementary', { name: 'VoiceGuard protection' }))
+  fireEvent.click(panel.getByRole('button', { name: 'End call' }))
+  expect(await screen.findByRole('heading', { name: 'Welcome, Ananya' })).toBeTruthy()
 })

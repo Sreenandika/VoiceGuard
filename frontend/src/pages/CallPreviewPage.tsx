@@ -1,12 +1,15 @@
+import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import ActiveCall from '../components/calls/ActiveCall'
 import CallLayout from '../components/calls/CallLayout'
+import CallScenarioControls from '../components/calls/CallScenarioControls'
 import IncomingCall from '../components/calls/IncomingCall'
 import OutgoingCall from '../components/calls/OutgoingCall'
 import { previewContacts } from '../fixtures/communicationPreview'
+import { previewProtection } from '../fixtures/callScenarios'
+import type { CallScenario } from '../fixtures/callScenarios'
 import useOutgoingPreview from '../hooks/useOutgoingPreview'
 import useActiveCallPreview from '../hooks/useActiveCallPreview'
-import { unavailableProtection } from '../services/securityWarnings'
 import type { CallParticipant, CallPhase } from '../types/calls'
 
 function OutgoingPreview({ participant, onAnswer, onLeave }: {
@@ -20,9 +23,15 @@ function OutgoingPreview({ participant, onAnswer, onLeave }: {
 
 function ActivePreview({ participant, onLeave }: { participant: CallParticipant; onLeave: () => void }) {
   const call = useActiveCallPreview(participant)
-  return <ActiveCall participant={participant} durationSeconds={call.durationSeconds} audio={call.audio}
-    protection={unavailableProtection} preview onToggleMute={call.toggleMute} onToggleSpeaker={call.toggleSpeaker}
-    onEnd={() => { call.end(); onLeave() }} />
+  const [scenario, setScenario] = useState<CallScenario>('waiting')
+  const protection = previewProtection(call.session, scenario)
+
+  return <>
+    <ActiveCall participant={participant} durationSeconds={call.durationSeconds} audio={call.audio}
+      protection={protection} preview onToggleMute={call.toggleMute} onToggleSpeaker={call.toggleSpeaker}
+      onEnd={() => { call.end(); onLeave() }} />
+    {import.meta.env.DEV && <CallScenarioControls scenario={scenario} onChange={setScenario} />}
+  </>
 }
 
 export default function CallPreviewPage({ phase }: { phase: CallPhase }) {
