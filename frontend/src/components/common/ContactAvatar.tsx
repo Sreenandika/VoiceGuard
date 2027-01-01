@@ -1,4 +1,5 @@
 import type { PreviewContact } from '../../types/preview'
+import '../../styles/contact-avatar.css'
 
 interface ContactAvatarProps {
   initials: string

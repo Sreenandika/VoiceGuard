@@ -1,0 +1,65 @@
+.vg-call-shell {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  color: #f4faf9;
+  background: radial-gradient(ellipse at 50% 40%, #153a43, #101f2e 75%);
+}
+.vg-call-shell :focus-visible { outline-color: #a6e8d6; }
+.vg-call-header {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+  padding: 1rem clamp(1rem, 5vw, 3rem);
+  border-bottom: 1px solid #36505c;
+}
+.vg-call-header .brand-mark { background: #ccefe2; color: #12443d; }
+.vg-call-preview-label { color: #c1dbd8; font-size: .78rem; font-weight: 650; }
+.vg-call-main { display: grid; min-width: 0; padding: 1.5rem 1rem 2.5rem; }
+.vg-call-stage-content {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.1rem;
+  width: min(100%, 36rem);
+  margin-inline: auto;
+  padding-block: 1.2rem;
+  text-align: center;
+}
+.vg-call-identity { display: grid; justify-items: center; gap: 1.25rem; }
+.vg-call-identity h1 { font-size: clamp(2.15rem, 6vw, 3.5rem); overflow-wrap: anywhere; }
+.vg-call-status { color: #a8e6d2; font-size: .9rem; font-weight: 650; }
+.vg-call-portrait { position: relative; display: grid; place-items: center; width: 9rem; height: 9rem; border: 1px solid #557f83; border-radius: 50%; }
+.vg-call-portrait .vg-contact-avatar { width: 6.75rem; height: 6.75rem; font-size: 2rem; }
+.vg-call-portrait[data-ringing="true"]::after {
+  position: absolute;
+  inset: -.4rem;
+  border: 1px solid #83c9b9;
+  border-radius: 50%;
+  pointer-events: none;
+  content: "";
+  animation: vg-ring 2.1s ease-out infinite;
+}
+@keyframes vg-ring {
+  from { opacity: .72; transform: scale(.92); }
+  to { opacity: 0; transform: scale(1.18); }
+}
+.vg-call-description { color: #c3d7da; font-size: .92rem; }
+.vg-call-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+.vg-call-controls .vg-call-control { min-height: 3rem; min-width: 6.4rem; border-radius: .8rem; }
+.vg-call-controls .vg-call-danger { background: #aa3446; border-color: #dc6d7b; }
+.vg-call-controls .vg-call-danger:hover { background: #8b2637; }
+.vg-call-controls .vg-call-accept { background: #087568; border-color: #68bfa9; }
+.vg-call-controls .vg-call-accept:hover { background: #075c52; }
+@media (max-width: 600px) {
+  .vg-call-main { padding-top: 1rem; }
+  .vg-call-portrait { width: 7.5rem; height: 7.5rem; }
+  .vg-call-portrait .vg-contact-avatar { width: 5.75rem; height: 5.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vg-call-portrait[data-ringing="true"]::after { animation: none; opacity: .45; }
+}

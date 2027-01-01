@@ -67,12 +67,6 @@
 .vg-workspace-panel { padding: clamp(.85rem, 2vw, 1.3rem); border: 1px solid var(--color-line); border-radius: .85rem; background: white; }
 .vg-workspace-panel h2 { display: flex; align-items: center; gap: .5rem; margin-bottom: .85rem; font-size: 1.04rem; }
 .vg-workspace-panel h2 svg { flex-shrink: 0; color: var(--color-brand-dark); }
-.vg-contact-avatar { position: relative; display: inline-grid; place-items: center; flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #d8efe6; color: #1a5d4b; font-size: .78rem; font-weight: 750; }
-.vg-contact-avatar[data-tone="blue"] { background: #dcebf6; color: #244e72; }
-.vg-contact-avatar[data-tone="peach"] { background: #f8e7dc; color: #804a30; }
-.vg-contact-avatar[data-tone="violet"] { background: #eee5f7; color: #624882; }
-.vg-contact-avatar i { position: absolute; right: 0; bottom: 0; width: .7rem; height: .7rem; border: 2px solid white; border-radius: 50%; background: #6c7c86; }
-.vg-contact-avatar i[data-online="true"] { background: var(--color-brand); }
 .vg-favourites { display: flex; flex-wrap: wrap; gap: .35rem .65rem; }
 .vg-favourites button { display: grid; justify-items: center; gap: .4rem; padding: .5rem; border-radius: .55rem; font-size: .78rem; font-weight: 650; cursor: pointer; }
 .vg-favourites .vg-contact-avatar { width: 2.75rem; height: 2.75rem; }

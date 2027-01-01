@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Link, Route, Routes } from 'react-router'
+import { Link, Outlet, Route, Routes } from 'react-router'
 import AppLayout from '../components/layout/AppLayout'
 import LandingPage from '../pages/LandingPage'
 import LoginPage from '../pages/LoginPage'
@@ -11,6 +11,7 @@ const DesignPreview = import.meta.env.DEV ? lazy(() => import('../pages/DesignPr
 const CommunicationLayout = import.meta.env.DEV ? lazy(() => import('../components/layout/CommunicationLayout')) : null
 const DashboardPage = import.meta.env.DEV ? lazy(() => import('../pages/DashboardPage')) : null
 const ContactsPage = import.meta.env.DEV ? lazy(() => import('../pages/ContactsPage')) : null
+const CallPreviewPage = import.meta.env.DEV ? lazy(() => import('../pages/CallPreviewPage')) : null
 
 export default function AppRoutes() {
   return (
@@ -19,6 +20,10 @@ export default function AppRoutes() {
       <Route path="login" element={<LoginPage />} />
       <Route path="register" element={<RegisterPage />} />
       <Route path="forgot-password" element={<ForgotPasswordPage />} />
+      {CallPreviewPage && <Route element={<Suspense fallback={<p role="status">Loading call preview…</p>}><Outlet /></Suspense>}>
+        <Route path="call-preview/incoming/:contactId" element={<CallPreviewPage phase="incoming" />} />
+        <Route path="call-preview/active/:contactId" element={<CallPreviewPage phase="active" />} />
+      </Route>}
       {CommunicationLayout && DashboardPage && <Route element={
         <Suspense fallback={<p role="status">Loading development preview…</p>}><CommunicationLayout /></Suspense>
       }>
