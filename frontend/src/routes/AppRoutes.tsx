@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Link, Route, Routes } from 'react-router'
 import AppLayout from '../components/layout/AppLayout'
+import LandingPage from '../pages/LandingPage'
 import SystemStatus from '../pages/SystemStatus'
 
 const DesignPreview = import.meta.env.DEV ? lazy(() => import('../pages/DesignPreview')) : null
@@ -8,14 +9,15 @@ const DesignPreview = import.meta.env.DEV ? lazy(() => import('../pages/DesignPr
 export default function AppRoutes() {
   return (
     <Routes>
+      <Route index element={<LandingPage />} />
       <Route element={<AppLayout />}>
-        <Route index element={<SystemStatus />} />
-        {DesignPreview && <Route path="preview" element={
+        <Route path="system-status" element={<SystemStatus />} />
+        {DesignPreview && <Route path="design-preview" element={
           <Suspense fallback={<p role="status">Loading preview…</p>}><DesignPreview /></Suspense>
         } />}
         <Route path="*" element={<div className="page-intro">
           <h1>Page unavailable</h1>
-          <Link className="button button--secondary" to="/">Return to system status</Link>
+          <Link className="button button--secondary" to="/system-status">Return to system status</Link>
         </div>} />
       </Route>
     </Routes>

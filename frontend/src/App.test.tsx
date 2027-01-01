@@ -9,7 +9,7 @@ afterEach(() => {
 })
 
 it('opens the development preview and demonstrates accessible form states', async () => {
-  window.history.replaceState(null, '', '/preview')
+  window.history.replaceState(null, '', '/design-preview')
   render(<App />)
 
   const password = await screen.findByLabelText('Password')
@@ -33,10 +33,11 @@ it('offers a route back to system status from an unknown URL', () => {
   render(<App />)
 
   expect(screen.getByRole('heading', { name: 'Page unavailable' })).toBeTruthy()
-  expect(screen.getByRole('link', { name: 'Return to system status' }).getAttribute('href')).toBe('/')
+  expect(screen.getByRole('link', { name: 'Return to system status' }).getAttribute('href')).toBe('/system-status')
 })
 
 it('renders VoiceGuard and reports a healthy backend', async () => {
+  window.history.replaceState(null, '', '/system-status')
   const fetchHealth = vi.fn().mockResolvedValue(
     Response.json({ status: 'ok', service: 'VoiceGuard Backend' }),
   )
@@ -54,8 +55,35 @@ it('renders VoiceGuard and reports a healthy backend', async () => {
 })
 
 it('reports an unavailable backend when the request fails', async () => {
+  window.history.replaceState(null, '', '/system-status')
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Network error')))
   render(<App />)
 
   expect(await screen.findByText('Backend: Unavailable')).toBeTruthy()
+})
+
+it('shows the public landing page and explains account placeholders', () => {
+  render(<App />)
+
+  expect(screen.getByRole('heading', { name: /Know who's.*really calling/ })).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'See How It Works' }).getAttribute('href')).toBe('#how-it-works')
+  expect(screen.queryByRole('link', { name: 'Design preview' })).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: 'Menu' }))
+  expect(screen.getByRole('button', { name: 'Close' }).getAttribute('aria-expanded')).toBe('true')
+  fireEvent.click(screen.getByRole('button', { name: 'Login, coming soon' }))
+  expect(screen.getByRole('status').textContent).toContain('Login is coming soon.')
+})
+
+it('lets the user mute, end and restart the illustrative call', () => {
+  render(<App />)
+
+  expect(screen.getByText('Illustrative demo')).toBeTruthy()
+  const microphone = screen.getByRole('button', { name: 'Mute preview microphone' })
+  fireEvent.click(microphone)
+  expect(microphone.getAttribute('aria-pressed')).toBe('true')
+  fireEvent.click(screen.getByRole('button', { name: 'End preview call' }))
+  expect(microphone.hasAttribute('disabled')).toBe(true)
+  fireEvent.click(screen.getByRole('button', { name: 'Restart preview' }))
+  expect(microphone.hasAttribute('disabled')).toBe(false)
+  expect(microphone.getAttribute('aria-pressed')).toBe('false')
 })

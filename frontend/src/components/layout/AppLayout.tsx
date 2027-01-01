@@ -9,8 +9,8 @@ export default function AppLayout() {
         <div className="header-inner">
           <NavLink className="brand-link" to="/"><Brand /></NavLink>
           <nav aria-label="Main navigation">
-            <NavLink to="/" end>System status</NavLink>
-            {import.meta.env.DEV && <NavLink to="/preview">Design preview</NavLink>}
+            <NavLink to="/system-status">System status</NavLink>
+            {import.meta.env.DEV && <NavLink to="/design-preview">Design preview</NavLink>}
           </nav>
         </div>
       </header>
