@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import App from '../App'
 
@@ -7,6 +7,17 @@ afterEach(() => {
   window.history.replaceState(null, '', '/')
   localStorage.clear()
   vi.unstubAllGlobals()
+})
+
+it('updates the system theme when the operating system preference changes', async () => {
+  const media = Object.assign(new EventTarget(), { matches: true })
+  vi.stubGlobal('matchMedia', () => media)
+  window.history.replaceState(null, '', '/settings')
+  render(<App />)
+  fireEvent.click(await screen.findByRole('radio', { name: 'System preference' }))
+  expect(document.documentElement.dataset.theme).toBe('dark')
+  act(() => { media.matches = false; media.dispatchEvent(new Event('change')) })
+  expect(document.documentElement.dataset.theme).toBe('light')
 })
 
 it('applies theme across routes and saves only interface preferences', async () => {
