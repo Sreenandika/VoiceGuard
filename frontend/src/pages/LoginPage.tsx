@@ -40,22 +40,21 @@ export default function LoginPage() {
 
   return (
     <AuthLayout title="Welcome back" subtitle="Sign in to your VoiceGuard account.">
-          <form className="vg-login-form" onSubmit={submit} noValidate>
-            <TextField label="Email address" name="email" type="email" autoComplete="username"
-              required error={errors.email} onChange={() => clearFeedback('email')} />
-            <PasswordField label="Password" name="password" autoComplete="current-password"
-              required error={errors.password} onChange={() => clearFeedback('password')} />
-            <div className="vg-login-options">
-              <label><input type="checkbox" name="remember" /> Remember me</label>
-              <button type="button" className="vg-login-text-action" aria-label="Forgot password, coming soon"
-                onClick={() => setNotice('Password reset is coming soon.')}>Forgot password?</button>
-            </div>
-            <Button className="vg-login-submit" type="submit">Sign In</Button>
-          </form>
-          <p className="vg-login-signup">Don't have an account?{' '}
-            <Link className="vg-login-text-action" to="/register">Sign up</Link>
-          </p>
-          <div className="vg-login-notice" role="status">{notice}</div>
+      <form className="vg-login-form" onSubmit={submit} noValidate>
+        <TextField label="Email address" name="email" type="email" autoComplete="username"
+          required error={errors.email} onChange={() => clearFeedback('email')} />
+        <PasswordField label="Password" name="password" autoComplete="current-password"
+          required error={errors.password} onChange={() => clearFeedback('password')} />
+        <div className="vg-login-options">
+          <label><input type="checkbox" name="remember" /> Remember me</label>
+          <Link className="vg-login-text-action" to="/forgot-password">Forgot password?</Link>
+        </div>
+        <Button className="vg-login-submit" type="submit">Sign In</Button>
+      </form>
+      <p className="vg-login-signup">Don't have an account?{' '}
+        <Link className="vg-login-text-action" to="/register">Sign up</Link>
+      </p>
+      <div className="vg-login-notice" role="status">{notice}</div>
     </AuthLayout>
   )
 }

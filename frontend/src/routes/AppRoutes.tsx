@@ -4,6 +4,7 @@ import AppLayout from '../components/layout/AppLayout'
 import LandingPage from '../pages/LandingPage'
 import LoginPage from '../pages/LoginPage'
 import RegisterPage from '../pages/RegisterPage'
+import ForgotPasswordPage from '../pages/ForgotPasswordPage'
 import SystemStatus from '../pages/SystemStatus'
 
 const DesignPreview = import.meta.env.DEV ? lazy(() => import('../pages/DesignPreview')) : null
@@ -14,6 +15,7 @@ export default function AppRoutes() {
       <Route index element={<LandingPage />} />
       <Route path="login" element={<LoginPage />} />
       <Route path="register" element={<RegisterPage />} />
+      <Route path="forgot-password" element={<ForgotPasswordPage />} />
       <Route element={<AppLayout />}>
         <Route path="system-status" element={<SystemStatus />} />
         {DesignPreview && <Route path="design-preview" element={
