@@ -1,0 +1,52 @@
+# Dependencies and builds
+node_modules/
+dist/
+build/
+coverage/
+*.egg-info/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Model weights, local datasets and recordings
+model_weights/
+checkpoints/
+datasets/
+recordings/
+private_audio/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.tflite
+*.gguf
+pytorch_model*.bin
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.opus
+*.webm
+*.aac
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
