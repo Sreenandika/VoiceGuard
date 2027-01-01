@@ -11,7 +11,7 @@ it('opens the development dashboard from login without authentication', async ()
   expect(await screen.findByRole('heading', { name: 'Welcome, Ananya' })).toBeTruthy()
   expect(screen.getByText('Analysis unavailable')).toBeTruthy()
   expect(screen.getByText('Examples for this preview')).toBeTruthy()
-  expect(screen.getByLabelText('Call History, coming soon').getAttribute('aria-disabled')).toBe('true')
+  expect(screen.getByRole('link', { name: 'Call History' }).getAttribute('href')).toBe('/history')
 
   fireEvent.click(screen.getByRole('link', { name: 'Log out of preview' }))
   expect(screen.getByRole('heading', { name: 'Welcome back' })).toBeTruthy()

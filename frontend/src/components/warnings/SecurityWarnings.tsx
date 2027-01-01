@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ShieldAlert, TriangleAlert } from 'lucide-react'
 import Button from '../common/Button'
+import WarningCopy from './WarningCopy'
 import type { SecurityWarningEvent } from '../../types/security'
 import { warningDetails } from '../../services/securityWarnings'
 
@@ -17,18 +17,10 @@ export default function SecurityWarnings({ events, onEnd }: {
 
     return Array.from(codes, (code) => {
       const warning = warningDetails[code]
-      const Icon = warning.tone === 'high' ? ShieldAlert : TriangleAlert
 
       return (
         <div className="vg-security-warning" data-tone={warning.tone} key={`${event.event_id}:${code}`}>
-          <div role="alert" className="vg-warning-message">
-            <Icon size={20} aria-hidden="true" />
-            <div>
-              <span>{warning.tone === 'high' ? 'High risk' : 'Caution'}</span>
-              <h3>{warning.title}</h3>
-              <p>{warning.message}</p>
-            </div>
-          </div>
+          <div role="alert"><WarningCopy code={code} /></div>
           <div className="vg-warning-actions">
             <Button className="vg-warning-dismiss" variant="secondary"
               onClick={() => setDismissed((previous) => new Set(previous).add(event.event_id))}>Dismiss warning</Button>

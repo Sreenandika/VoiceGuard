@@ -98,13 +98,6 @@
 .vg-active-protection dd[data-tone="normal"] { color: #9ee1cb; }
 .vg-active-protection dd[data-tone="caution"] { color: #ffdc94; }
 .vg-active-protection dd[data-tone="high"] { color: #ffacb4; }
-.vg-security-warning { margin-top: 1rem; padding: .8rem; border: 1px solid #e7b664; border-radius: .75rem; color: #472b14; background: #ffefcf; }
-.vg-security-warning[data-tone="high"] { border-color: #ee929d; color: #551a28; background: #ffe2e6; }
-.vg-warning-message { display: flex; align-items: flex-start; gap: .55rem; }
-.vg-warning-message svg { flex-shrink: 0; }
-.vg-warning-message span { display: block; font-size: .76rem; font-weight: 750; }
-.vg-warning-message h3 { margin-top: .18rem; font-size: .93rem; font-weight: 750; }
-.vg-warning-message p { margin-top: .25rem; font-size: .83rem; line-height: 1.5; }
 .vg-warning-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .65rem; }
 .vg-warning-actions .button { min-height: 2.5rem; font-size: .78rem; }
 .vg-warning-actions .button:focus-visible { outline-color: var(--color-brand-dark); }
