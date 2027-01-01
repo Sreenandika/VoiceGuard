@@ -14,6 +14,7 @@ const ContactsPage = import.meta.env.DEV ? lazy(() => import('../pages/ContactsP
 const HistoryPage = import.meta.env.DEV ? lazy(() => import('../pages/HistoryPage')) : null
 const AlertsPage = import.meta.env.DEV ? lazy(() => import('../pages/AlertsPage')) : null
 const ProfilePage = import.meta.env.DEV ? lazy(() => import('../pages/ProfilePage')) : null
+const SettingsPage = import.meta.env.DEV ? lazy(() => import('../pages/SettingsPage')) : null
 const CallPreviewPage = import.meta.env.DEV ? lazy(() => import('../pages/CallPreviewPage')) : null
 const CallPreviewHome = import.meta.env.DEV ? lazy(() => import('../pages/CallPreviewHome')) : null
 
@@ -38,6 +39,7 @@ export default function AppRoutes() {
         {HistoryPage && <Route path="history" element={<HistoryPage />} />}
         {AlertsPage && <Route path="alerts" element={<AlertsPage />} />}
         {ProfilePage && <Route path="profile" element={<ProfilePage />} />}
+        {SettingsPage && <Route path="settings" element={<SettingsPage />} />}
       </Route>}
       <Route element={<AppLayout />}>
         <Route path="system-status" element={<SystemStatus />} />

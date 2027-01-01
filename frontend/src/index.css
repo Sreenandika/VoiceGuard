@@ -22,7 +22,7 @@
 
 @layer components {
   .muted { @apply text-muted; }
-  .site-header { @apply border-b border-line bg-white; }
+  .site-header { @apply border-b border-line bg-(--vg-surface); }
   .header-inner { @apply mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3 sm:px-8; }
   .brand-link { @apply rounded-lg; }
   .brand { @apply inline-flex items-center gap-3 text-lg font-semibold tracking-tight; }
@@ -30,11 +30,11 @@
   .site-header nav { @apply flex flex-wrap gap-1 text-sm font-medium text-muted; }
   .site-header nav a { @apply rounded-lg px-3 py-2 transition-colors hover:bg-canvas hover:text-ink; }
   .site-header nav a[aria-current="page"] { @apply bg-brand-soft text-brand-dark; }
-  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-10 focus:rounded-lg focus:bg-white focus:p-3; }
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-10 focus:rounded-lg focus:bg-(--vg-surface) focus:p-3; }
   .page { @apply mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16; }
   .page-intro { @apply mb-8 space-y-3; }
   .section-icon { @apply mb-5 grid size-12 place-items-center rounded-xl bg-brand-soft text-brand-dark; }
-  .surface { @apply rounded-2xl border border-line bg-white p-5 shadow-xs sm:p-7; }
+  .surface { @apply rounded-2xl border border-line bg-(--vg-surface) p-5 shadow-xs sm:p-7; }
   .surface h2 { @apply mb-4; }
   .service-row { @apply flex items-center gap-3 border-t border-line py-4 text-sm; }
   .service-row svg { @apply shrink-0 text-muted; }
@@ -45,10 +45,10 @@
   .button-row { @apply flex flex-wrap gap-3; }
   .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
   .button--primary { @apply border-brand bg-brand text-white hover:bg-brand-dark; }
-  .button--secondary { @apply border-line bg-white text-ink hover:bg-canvas; }
+  .button--secondary { @apply border-line bg-(--vg-surface) text-ink hover:bg-canvas; }
   .field { @apply grid gap-2 text-sm; }
   .field label { @apply font-semibold; }
-  .field input { @apply min-h-11 w-full rounded-lg border border-line bg-white px-3 text-ink placeholder:text-muted; }
+  .field input { @apply min-h-11 w-full rounded-lg border border-line bg-(--vg-surface) px-3 text-ink placeholder:text-muted; }
   .field input[aria-invalid="true"] { @apply border-danger; }
   .field-error { @apply text-danger; }
   .password-field { @apply relative; }

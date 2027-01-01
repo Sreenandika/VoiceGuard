@@ -5,10 +5,6 @@ import Brand from '../common/Brand'
 import ContactAvatar from '../common/ContactAvatar'
 import '../../styles/communication.css'
 
-const pendingDestinations = [
-  { label: 'Settings', icon: Settings },
-]
-
 export default function CommunicationLayout() {
   const profile = usePreviewProfile()
   return (
@@ -22,11 +18,7 @@ export default function CommunicationLayout() {
           <NavLink to="/history"><History size={18} aria-hidden="true" /> Call History</NavLink>
           <NavLink to="/alerts"><BellRing size={18} aria-hidden="true" /> Security Alerts</NavLink>
           <NavLink to="/profile"><UserRound size={18} aria-hidden="true" /> Profile</NavLink>
-          {pendingDestinations.map(({ label, icon: Icon }) => (
-            <span key={label} aria-disabled="true" aria-label={`${label}, coming soon`} title="Coming soon">
-              <Icon size={18} aria-hidden="true" /> {label}
-            </span>
-          ))}
+          <NavLink to="/settings"><Settings size={18} aria-hidden="true" /> Settings</NavLink>
         </nav>
         <div className="vg-workspace-profile">
           <ContactAvatar initials={profileInitials(profile.fullName)} imageUrl={profile.localAvatarUrl} />

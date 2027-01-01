@@ -5,6 +5,7 @@ import ContactAvatar from '../components/common/ContactAvatar'
 import WarningCopy from '../components/warnings/WarningCopy'
 import { markPreviewAlertReviewed, usePreviewHistory, useReviewedPreviewAlerts } from '../services/previewHistory'
 import { warningDetails } from '../services/securityWarnings'
+import { usePreferences } from '../services/preferences'
 import { dateGroup, dateGroups, formatHistoryDate } from '../utils/history'
 import type { WarningCode } from '../types/security'
 import '../styles/history.css'
@@ -12,6 +13,7 @@ import '../styles/history.css'
 export default function AlertsPage() {
   const entries = usePreviewHistory()
   const reviewed = useReviewedPreviewAlerts()
+  const { showReviewedAlerts } = usePreferences()
   const [params, setParams] = useSearchParams()
   const [severity, setSeverity] = useState('')
   const [category, setCategory] = useState('')
@@ -20,7 +22,7 @@ export default function AlertsPage() {
     [...new Set(event.warning_codes)].map((code) => ({
       key: `${event.event_id}:${code}`, code, event, contact, call: session.session_id, details: warningDetails[code],
     })))).filter((alert) => (!severity || alert.details.tone === severity) && (!category || alert.code === category)
-      && (!date || dateGroup(alert.event.emitted_at) === date))
+      && (!date || dateGroup(alert.event.emitted_at) === date) && (showReviewedAlerts || !reviewed.has(alert.key)))
     .sort((a, b) => b.event.emitted_at.localeCompare(a.event.emitted_at))
   const selected = alerts.find((alert) => alert.key === params.get('alert')) ?? alerts[0]
 

@@ -59,8 +59,9 @@ export default function ProfilePage() {
             <Button type="submit">Save changes</Button>
             <Button variant="secondary" onClick={() => { setEditing(false); setErrors({}) }}>Cancel changes</Button>
           </div>
-        </form> : <div className="button-row vg-record-action">
+        </form> : <div className="button-row vg-account-actions">
           <Button onClick={() => { setEditing(true); setNotice('') }}>Edit profile</Button>
+          <Link to="/settings" className="button button--secondary">Account settings</Link>
           <Link to="/login" className="button button--secondary">Log out of preview</Link>
         </div>}
         <p className="vg-workspace-notice" role="status">{notice}</p>

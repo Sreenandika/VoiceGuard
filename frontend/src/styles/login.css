@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   min-height: 100svh;
-  background: #f9fbfa;
+  background: var(--vg-page);
 }
 
 .vg-login-brand {
@@ -56,9 +56,9 @@
 .vg-login-form-header p { margin-top: .4rem; color: var(--color-muted); }
 
 .vg-login-form { display: grid; gap: 1rem; }
-.vg-login-form .field input { border-color: #889f9b; }
+.vg-login-form .field input { border-color: var(--vg-field-border); }
 .vg-login-form .field input[aria-invalid="true"] { border-color: var(--color-danger); }
-.vg-login-form .password-toggle { border-color: #889f9b; }
+.vg-login-form .password-toggle { border-color: var(--vg-field-border); }
 .vg-login-form .password-field:has(input[aria-invalid="true"]) .password-toggle { border-color: var(--color-danger); }
 .vg-login-options { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1rem; font-size: .875rem; }
 .vg-login-options label { display: inline-flex; align-items: center; gap: .5rem; min-height: 2rem; }
