@@ -1,13 +1,11 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router'
-import Brand from '../components/common/Brand'
+import AuthLayout from '../components/auth/AuthLayout'
 import Button from '../components/common/Button'
 import PasswordField from '../components/forms/PasswordField'
 import TextField from '../components/forms/TextField'
-import LoginIllustration from '../components/auth/LoginIllustration'
-import '../styles/login.css'
+import { emailError, focusInvalidField } from '../utils/authValidation'
 
 type LoginErrors = Partial<Record<'email' | 'password', string>>
 
@@ -27,15 +25,13 @@ export default function LoginPage() {
     const password = form.elements.namedItem('password') as HTMLInputElement
     const nextErrors: LoginErrors = {}
 
-    if (!email.value.trim()) nextErrors.email = 'Enter your email address.'
-    else if (email.validity.typeMismatch) nextErrors.email = 'Enter a valid email address.'
+    nextErrors.email = emailError(email)
     if (!password.value) nextErrors.password = 'Enter your password.'
 
     setErrors(nextErrors)
     if (nextErrors.email || nextErrors.password) {
       setNotice('')
-      const firstInvalid = nextErrors.email ? email : password
-      requestAnimationFrame(() => firstInvalid.focus())
+      focusInvalidField(form, nextErrors.email ? 'email' : 'password')
       return
     }
 
@@ -43,22 +39,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="vg-login">
-      <section className="vg-login-brand">
-        <Link className="brand-link" to="/"><Brand /></Link>
-        <div className="vg-login-brand-story">
-          <h2>Safer conversations start here.</h2>
-          <p>VoiceGuard helps you spot suspicious requests and potentially AI-generated voices during internet calls.</p>
-          <LoginIllustration />
-        </div>
-      </section>
-      <section className="vg-login-form-pane" aria-labelledby="login-heading">
-        <div className="vg-login-form-inner">
-          <Link to="/" className="vg-login-home"><ArrowLeft size={16} aria-hidden="true" /> Back to Home</Link>
-          <header className="vg-login-form-header">
-            <h1 id="login-heading">Welcome back</h1>
-            <p>Sign in to your VoiceGuard account.</p>
-          </header>
+    <AuthLayout title="Welcome back" subtitle="Sign in to your VoiceGuard account.">
           <form className="vg-login-form" onSubmit={submit} noValidate>
             <TextField label="Email address" name="email" type="email" autoComplete="username"
               required error={errors.email} onChange={() => clearFeedback('email')} />
@@ -72,12 +53,9 @@ export default function LoginPage() {
             <Button className="vg-login-submit" type="submit">Sign In</Button>
           </form>
           <p className="vg-login-signup">Don't have an account?{' '}
-            <button type="button" className="vg-login-text-action" aria-label="Sign up, coming soon"
-              onClick={() => setNotice('Account registration is coming soon.')}>Sign up</button>
+            <Link className="vg-login-text-action" to="/register">Sign up</Link>
           </p>
           <div className="vg-login-notice" role="status">{notice}</div>
-        </div>
-      </section>
-    </main>
+    </AuthLayout>
   )
 }

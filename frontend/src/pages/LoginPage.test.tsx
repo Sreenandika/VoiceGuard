@@ -47,10 +47,9 @@ it('toggles password visibility without changing the entered value', () => {
   expect(password.value).toBe('preview-only')
 })
 
-it('explains that password reset and account registration are pending', () => {
+it('explains that password reset is pending and links to registration', () => {
   renderLogin()
   fireEvent.click(screen.getByRole('button', { name: /forgot password/i }))
   expect(screen.getByRole('status').textContent).toContain('Password reset is coming soon.')
-  fireEvent.click(screen.getByRole('button', { name: /sign up/i }))
-  expect(screen.getByRole('status').textContent).toContain('Account registration is coming soon.')
+  expect(screen.getByRole('link', { name: 'Sign up' }).getAttribute('href')).toBe('/register')
 })

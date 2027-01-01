@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { ArrowDown, ArrowRight, AudioLines, MessageSquareWarning, Phone, ScanLine, ShieldAlert } from 'lucide-react'
 import { Link } from 'react-router'
 import Brand from '../components/common/Brand'
-import Button from '../components/common/Button'
 import CallIllustration from '../components/calls/CallIllustration'
 import '../styles/landing.css'
 
@@ -28,7 +27,6 @@ function SectionLinks({ onNavigate }: { onNavigate?: () => void }) {
 
 export default function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [notice, setNotice] = useState('')
 
   return (
     <div className="vg-landing" id="home">
@@ -42,13 +40,10 @@ export default function LandingPage() {
             <div className="vg-nav-links"><SectionLinks onNavigate={() => setMenuOpen(false)} /></div>
             <div className="vg-nav-actions">
               <Link className="button button--secondary" to="/login">Login</Link>
-              <Button aria-label="Get Started, coming soon" onClick={() => setNotice('Get Started is coming soon.')}>Get Started</Button>
+              <Link className="button button--primary" to="/register">Get Started</Link>
             </div>
           </nav>
         </div>
-        <div className="vg-notice" role="status">{notice && <>
-          <span>{notice}</span><button type="button" onClick={() => setNotice('')}>Dismiss</button>
-        </>}</div>
       </header>
       <main id="main-content" tabIndex={-1}>
         <section className="vg-container vg-hero" aria-labelledby="hero-heading">
@@ -56,10 +51,9 @@ export default function LandingPage() {
             <h1 id="hero-heading">Know who's<br className="vg-hero-break" /> really calling.</h1>
             <p>VoiceGuard helps you recognize AI-generated voices and suspicious requests during internet calls, giving you time to think before you act.</p>
             <div className="vg-hero-actions">
-              <Button aria-label="Get Started, coming soon" onClick={() => setNotice('Get Started is coming soon.')}>Get Started <ArrowRight size={17} aria-hidden="true" /></Button>
+              <Link className="button button--primary" to="/register">Get Started <ArrowRight size={17} aria-hidden="true" /></Link>
               <a className="button button--secondary" href="#how-it-works">See How It Works <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
-            <small className="vg-account-note">Account setup is coming soon.</small>
           </div>
           <CallIllustration />
         </section>

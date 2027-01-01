@@ -6,16 +6,13 @@ html:has(.vg-landing) { scroll-behavior: smooth; }
 .vg-navigation { display: flex; align-items: center; flex: 1; }
 .vg-nav-links, .vg-nav-actions, .vg-footer nav, .vg-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .vg-nav-links { margin-inline: auto; gap: clamp(1rem, 3vw, 2.25rem); }
-.vg-navigation a, .vg-footer nav a { color: var(--color-muted); font-size: .875rem; font-weight: 600; }
-.vg-navigation a:hover, .vg-footer nav a:hover { color: var(--color-brand-dark); text-decoration: underline; text-underline-offset: .25em; }
+.vg-nav-links a, .vg-footer nav a { color: var(--color-muted); font-size: .875rem; font-weight: 600; }
+.vg-nav-links a:hover, .vg-footer nav a:hover { color: var(--color-brand-dark); text-decoration: underline; text-underline-offset: .25em; }
 .vg-header .vg-menu-toggle { display: none; }
-.vg-notice:not(:empty) { position: fixed; z-index: 2; inset: auto 1rem 1rem auto; display: flex; align-items: center; gap: 1rem; padding: .85rem 1rem; border: 1px solid var(--color-line); border-radius: .75rem; background: white; box-shadow: 0 8px 26px #1326381c; }
-.vg-notice button { color: var(--color-brand-dark); font-weight: 650; text-decoration: underline; }
 .vg-hero { display: grid; grid-template-columns: 1fr .95fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3rem, 6vw, 6rem); }
 .vg-hero h1 { font-size: clamp(3.2rem, 6vw, 5.85rem); letter-spacing: -.073em; line-height: .99; font-weight: 700; }
 .vg-hero-copy > p { max-width: 31rem; margin-block: 1.55rem 1.8rem; color: var(--color-muted); font-size: clamp(1rem, 1.8vw, 1.18rem); line-height: 1.65; }
 .vg-hero-actions .button { min-height: 3rem; }
-.vg-account-note { display: block; margin-top: .75rem; color: var(--color-muted); font-size: .8rem; }
 .vg-call-stage { min-width: 0; border: 1px solid #c9e0d8; border-radius: 1.5rem; padding: clamp(.7rem, 2.5vw, 1.5rem); background-color: #e8f3ef; background-image: linear-gradient(#1c675309 1px, transparent 1px), linear-gradient(90deg, #1c675309 1px, transparent 1px); background-size: 22px 22px; }
 .vg-call-caption, .vg-call-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .75rem; font-weight: 650; }
 .vg-call-caption { color: #2f5952; margin-bottom: .75rem; }
