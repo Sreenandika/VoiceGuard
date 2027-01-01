@@ -6,7 +6,6 @@ import ContactAvatar from '../common/ContactAvatar'
 import '../../styles/communication.css'
 
 const pendingDestinations = [
-  { label: 'Contacts', icon: Users },
   { label: 'Call History', icon: History },
   { label: 'Security Alerts', icon: BellRing },
   { label: 'Settings', icon: Settings },
@@ -20,8 +19,9 @@ export default function CommunicationLayout() {
         <Link className="brand-link" to="/"><Brand /></Link>
         <nav aria-label="Application navigation">
           <NavLink to="/dashboard"><LayoutDashboard size={18} aria-hidden="true" /> Dashboard</NavLink>
+          <NavLink to="/contacts"><Users size={18} aria-hidden="true" /> Contacts</NavLink>
           {pendingDestinations.map(({ label, icon: Icon }) => (
-            <span key={label} aria-disabled="true" aria-label={`${label}, coming soon`}>
+            <span key={label} aria-disabled="true" aria-label={`${label}, coming soon`} title="Coming soon">
               <Icon size={18} aria-hidden="true" /> {label}
             </span>
           ))}

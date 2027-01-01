@@ -10,6 +10,7 @@ import SystemStatus from '../pages/SystemStatus'
 const DesignPreview = import.meta.env.DEV ? lazy(() => import('../pages/DesignPreview')) : null
 const CommunicationLayout = import.meta.env.DEV ? lazy(() => import('../components/layout/CommunicationLayout')) : null
 const DashboardPage = import.meta.env.DEV ? lazy(() => import('../pages/DashboardPage')) : null
+const ContactsPage = import.meta.env.DEV ? lazy(() => import('../pages/ContactsPage')) : null
 
 export default function AppRoutes() {
   return (
@@ -22,6 +23,7 @@ export default function AppRoutes() {
         <Suspense fallback={<p role="status">Loading development preview…</p>}><CommunicationLayout /></Suspense>
       }>
         <Route path="dashboard" element={<DashboardPage />} />
+        {ContactsPage && <Route path="contacts" element={<ContactsPage />} />}
       </Route>}
       <Route element={<AppLayout />}>
         <Route path="system-status" element={<SystemStatus />} />
