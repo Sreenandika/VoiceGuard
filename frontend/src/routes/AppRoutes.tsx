@@ -8,6 +8,8 @@ import ForgotPasswordPage from '../pages/ForgotPasswordPage'
 import SystemStatus from '../pages/SystemStatus'
 
 const DesignPreview = import.meta.env.DEV ? lazy(() => import('../pages/DesignPreview')) : null
+const CommunicationLayout = import.meta.env.DEV ? lazy(() => import('../components/layout/CommunicationLayout')) : null
+const DashboardPage = import.meta.env.DEV ? lazy(() => import('../pages/DashboardPage')) : null
 
 export default function AppRoutes() {
   return (
@@ -16,6 +18,11 @@ export default function AppRoutes() {
       <Route path="login" element={<LoginPage />} />
       <Route path="register" element={<RegisterPage />} />
       <Route path="forgot-password" element={<ForgotPasswordPage />} />
+      {CommunicationLayout && DashboardPage && <Route element={
+        <Suspense fallback={<p role="status">Loading development preview…</p>}><CommunicationLayout /></Suspense>
+      }>
+        <Route path="dashboard" element={<DashboardPage />} />
+      </Route>}
       <Route element={<AppLayout />}>
         <Route path="system-status" element={<SystemStatus />} />
         {DesignPreview && <Route path="design-preview" element={

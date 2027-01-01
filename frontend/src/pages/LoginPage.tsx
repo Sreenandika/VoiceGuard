@@ -54,6 +54,7 @@ export default function LoginPage() {
       <p className="vg-login-signup">Don't have an account?{' '}
         <Link className="vg-login-text-action" to="/register">Sign up</Link>
       </p>
+      {import.meta.env.DEV && <Link className="button button--secondary vg-login-submit" to="/dashboard">Preview Dashboard</Link>}
       <div className="vg-login-notice" role="status">{notice}</div>
     </AuthLayout>
   )
