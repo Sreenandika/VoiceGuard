@@ -1,8 +1,8 @@
-import type { PreviewContact } from '../types/preview'
+import type { DirectoryContact } from '../types/contacts'
 
 export const previewProfile = { id: 'local-preview', fullName: 'Ananya Rao', email: 'ananya@example.test' }
 
-export const previewContacts: PreviewContact[] = [
+export const previewContacts: readonly DirectoryContact[] = [
   { id: 'meera', name: 'Meera Nair', initials: 'MN', role: 'Project teammate', online: true, favourite: true, tone: 'mint' },
   { id: 'arjun', name: 'Arjun Menon', initials: 'AM', role: 'Classmate', online: true, favourite: true, tone: 'blue' },
   { id: 'diya', name: 'Diya Shah', initials: 'DS', role: 'Friend', online: false, favourite: true, tone: 'peach' },

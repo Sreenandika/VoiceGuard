@@ -5,7 +5,7 @@ import CallLayout from '../components/calls/CallLayout'
 import CallScenarioControls from '../components/calls/CallScenarioControls'
 import IncomingCall from '../components/calls/IncomingCall'
 import OutgoingCall from '../components/calls/OutgoingCall'
-import { previewContacts } from '../fixtures/communicationPreview'
+import { findPreviewContact } from '../services/previewDirectory'
 import { previewProtection } from '../fixtures/callScenarios'
 import type { CallScenario } from '../fixtures/callScenarios'
 import useOutgoingPreview from '../hooks/useOutgoingPreview'
@@ -53,7 +53,7 @@ export default function CallPreviewPage({ phase }: { phase: CallPhase }) {
   const { contactId } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
-  const participant = previewContacts.find((contact) => contact.id === contactId)
+  const participant = findPreviewContact(contactId)
   const leave = () => navigate('/dashboard', { replace: true })
 
   if (!participant) {

@@ -5,7 +5,8 @@ import Button from '../components/common/Button'
 import ContactAvatar from '../components/common/ContactAvatar'
 import { previewCalls, previewContacts, previewWarnings } from '../fixtures/communicationPreview'
 import { usePreviewProfile } from '../services/previewProfile'
-import type { PreviewContact } from '../types/preview'
+import { searchPreviewContacts } from '../services/previewDirectory'
+import type { DirectoryContact } from '../types/contacts'
 
 const callIcons = { Incoming: ArrowDownLeft, Outgoing: ArrowUpRight, Missed: PhoneMissed }
 
@@ -15,9 +16,9 @@ export default function DashboardPage() {
   const [choosing, setChoosing] = useState(false)
   const navigate = useNavigate()
   const searchRef = useRef<HTMLInputElement>(null)
-  const matches = previewContacts.filter((contact) => contact.name.toLowerCase().includes(query.trim().toLowerCase()))
+  const matches = searchPreviewContacts(query)
 
-  function previewCall(contact: PreviewContact) {
+  function previewCall(contact: DirectoryContact) {
     navigate(`/call-preview/outgoing/${contact.id}`)
   }
 

@@ -1,9 +1,9 @@
-import type { PreviewContact } from '../../types/preview'
+import type { CallParticipant } from '../../types/calls'
 import '../../styles/contact-avatar.css'
 
 interface ContactAvatarProps {
   initials: string
-  tone?: PreviewContact['tone']
+  tone?: CallParticipant['tone']
   online?: boolean
   imageUrl?: string
 }

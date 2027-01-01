@@ -3,16 +3,23 @@ import { previewContacts } from './communicationPreview'
 import { previewProtection } from './callScenarios'
 import type { CallScenario } from './callScenarios'
 
-const scenarios: CallScenario[] = ['synthetic', 'otp', 'transfer', 'account', 'remote', 'multiple']
-const directions: CallDirection[] = ['Incoming', 'Outgoing', 'Missed']
+const sampleCalls: ReadonlyArray<{ scenario: CallScenario; direction: CallDirection; contactIndex: number }> = [
+  { scenario: 'synthetic', direction: 'Incoming', contactIndex: 0 },
+  { scenario: 'otp', direction: 'Outgoing', contactIndex: 1 },
+  { scenario: 'transfer', direction: 'Incoming', contactIndex: 2 },
+  { scenario: 'account', direction: 'Outgoing', contactIndex: 3 },
+  { scenario: 'remote', direction: 'Incoming', contactIndex: 4 },
+  { scenario: 'multiple', direction: 'Incoming', contactIndex: 5 },
+  { scenario: 'unavailable', direction: 'Missed', contactIndex: 2 },
+  { scenario: 'unavailable', direction: 'Missed', contactIndex: 5 },
+]
 
-export const sampleHistory = scenarios.map((scenario, index): CallHistoryEntry => {
+export const sampleHistory = sampleCalls.map(({ scenario, direction, contactIndex }, index): CallHistoryEntry => {
   const date = new Date()
   date.setDate(date.getDate() - Math.floor(index / 2))
   const end = date.toISOString()
   const started = new Date(date.getTime() - (index + 1) * 60_000).toISOString()
-  const direction = directions[index % directions.length]
-  const contact = previewContacts[index]
+  const contact = previewContacts[contactIndex]
   const session = {
     session_id: `sample-call-${index + 1}`,
     room_id: 'development-preview',
@@ -28,13 +35,6 @@ export const sampleHistory = scenarios.map((scenario, index): CallHistoryEntry =
     session,
     contact,
     direction,
-    protection: previewProtection(session, direction === 'Missed' ? 'unavailable' : scenario),
+    protection: previewProtection(session, scenario),
   }
 })
-
-// Sample alerts from separate completed calls cover every supported category.
-for (const [index, scenario] of [[2, 'transfer'], [5, 'multiple']] as const) {
-  const source = sampleHistory[index]
-  const session = { ...source.session, session_id: `${source.session.session_id}-answered`, started_at: source.session.created_at }
-  sampleHistory.push({ ...source, session, direction: 'Incoming', protection: previewProtection(session, scenario) })
-}

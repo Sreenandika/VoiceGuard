@@ -3,14 +3,14 @@ import { Phone, Search, Star, Users } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import Button from '../components/common/Button'
 import ContactAvatar from '../components/common/ContactAvatar'
-import { previewContacts } from '../fixtures/communicationPreview'
-import type { PreviewContact } from '../types/preview'
+import { searchPreviewContacts } from '../services/previewDirectory'
+import type { DirectoryContact } from '../types/contacts'
 
 const filters = {
   all: () => true,
-  favourites: (contact: PreviewContact) => contact.favourite,
-  online: (contact: PreviewContact) => contact.online,
-  offline: (contact: PreviewContact) => !contact.online,
+  favourites: (contact: DirectoryContact) => contact.favourite,
+  online: (contact: DirectoryContact) => contact.online,
+  offline: (contact: DirectoryContact) => !contact.online,
 }
 
 export default function ContactsPage() {
@@ -19,11 +19,10 @@ export default function ContactsPage() {
   const [selectedId, setSelectedId] = useState<string>()
   const navigate = useNavigate()
 
-  const search = query.trim().toLowerCase()
-  const matches = previewContacts.filter((contact) => contact.name.toLowerCase().includes(search) && filters[filter](contact))
+  const matches = searchPreviewContacts(query).filter(filters[filter])
   const selected = matches.find((contact) => contact.id === selectedId) ?? matches[0]
 
-  function previewCall(contact: PreviewContact) {
+  function previewCall(contact: DirectoryContact) {
     navigate(`/call-preview/outgoing/${contact.id}`)
   }
 
