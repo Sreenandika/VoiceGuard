@@ -3,6 +3,7 @@ import { ArrowDownLeft, ArrowUpRight, Phone, PhoneMissed, ShieldAlert } from 'lu
 import { Link, useSearchParams } from 'react-router'
 import ContactAvatar from '../components/common/ContactAvatar'
 import WarningCopy from '../components/warnings/WarningCopy'
+import useRecordFocus from '../hooks/useRecordFocus'
 import { usePreviewHistory } from '../services/previewHistory'
 import { warningDetails } from '../services/securityWarnings'
 import type { CallHistoryEntry } from '../types/history'
@@ -11,11 +12,12 @@ import '../styles/history.css'
 
 const icons = { Incoming: ArrowDownLeft, Outgoing: ArrowUpRight, Missed: PhoneMissed }
 
-function CallDetails({ entry }: { entry: CallHistoryEntry }) {
+function CallDetails({ entry, selectedId }: { entry: CallHistoryEntry; selectedId: string | null }) {
+  const detail = useRecordFocus(selectedId)
   const { contact, session, direction, protection } = entry
   const warnings = [...new Set(protection.warnings.flatMap((event) => event.warning_codes))]
   return (
-    <section className="vg-workspace-panel vg-record-detail" aria-labelledby="call-details-heading">
+    <section ref={detail} tabIndex={-1} className="vg-workspace-panel vg-record-detail" aria-labelledby="call-details-heading">
       <h2 id="call-details-heading">Call details</h2>
       <div className="vg-record-person"><ContactAvatar initials={contact.initials} tone={contact.tone} /><strong>{contact.name}</strong></div>
       <dl>
@@ -89,7 +91,7 @@ export default function HistoryPage() {
             </section>
           })}
         </div>
-        <CallDetails entry={selected} />
+        <CallDetails entry={selected} selectedId={selectedId} />
       </div> : <section className="vg-workspace-panel vg-record-empty">
         <h2>No matching calls</h2><p className="muted">Try a different name, call type, or date.</p>
         <button className="button button--secondary" type="button" onClick={() => { setQuery(''); setDirection(''); setDate('') }}>Clear filters</button>

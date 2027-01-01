@@ -7,8 +7,11 @@ export default function CallLayout({ children }: { children: ReactNode }) {
   return (
     <div className="vg-call-shell">
       <header className="vg-call-header">
-        <Link className="brand-link" to="/dashboard" aria-label="VoiceGuard dashboard"><Brand /></Link>
-        <span className="vg-call-preview-label">Development preview</span>
+        <Link className="brand-link" to="/"><Brand /></Link>
+        <div className="vg-call-header-links">
+          <span className="vg-call-preview-label">Development preview</span>
+          <Link to="/dashboard">Dashboard</Link>
+        </div>
       </header>
       <main className="vg-call-main">{children}</main>
     </div>

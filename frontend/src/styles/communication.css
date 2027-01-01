@@ -8,6 +8,7 @@
   position: sticky;
   top: 0;
   height: 100svh;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -32,10 +33,11 @@
 }
 .vg-workspace-sidebar nav a:hover { background: var(--color-canvas); }
 .vg-workspace-sidebar nav a[aria-current="page"] { color: var(--color-brand-dark); background: var(--color-brand-soft); }
-.vg-workspace-sidebar nav span[aria-disabled] { color: #647481; }
+.vg-workspace-sidebar nav svg { flex-shrink: 0; }
 .vg-workspace-profile { display: flex; align-items: center; gap: .6rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--color-line); }
 .vg-workspace-profile strong, .vg-workspace-profile small { display: block; }
 .vg-workspace-profile strong { font-size: .82rem; }
+.vg-workspace-profile > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
 .vg-workspace-profile small { color: var(--color-muted); font-size: .73rem; }
 .vg-workspace-profile .vg-exit-preview { display: grid; place-items: center; flex: 0 0 2.25rem; min-height: 2.25rem; margin-left: auto; border-radius: .45rem; color: var(--color-muted); }
 .vg-exit-preview:hover { background: var(--color-brand-soft); color: var(--color-brand-dark); }
@@ -110,8 +112,9 @@
   .vg-workspace { grid-template-columns: minmax(0, 1fr); }
   .vg-workspace-sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; padding: .7rem .8rem; border-right: 0; border-bottom: 1px solid var(--color-line); }
   .vg-workspace-sidebar > .brand-link { padding-inline: 0; }
-  .vg-workspace-sidebar nav { display: flex; order: 3; flex-basis: 100%; overflow-x: auto; }
-  .vg-workspace-sidebar nav > * { flex: 0 0 auto; min-height: 2.4rem; padding-inline: .5rem; font-size: .78rem; }
+  .vg-workspace-sidebar nav { grid-template-columns: repeat(3, minmax(0, 1fr)); order: 3; flex-basis: 100%; }
+  .vg-workspace-sidebar nav > * { justify-content: center; min-height: 2.75rem; padding-inline: .25rem; gap: .25rem; font-size: .76rem; }
+  .vg-workspace-sidebar nav svg { width: 15px; height: 15px; }
   .vg-workspace-profile { margin-top: 0; padding-top: 0; gap: .25rem; border-top: 0; }
   .vg-workspace-profile > span:nth-child(2) { display: none; }
 }

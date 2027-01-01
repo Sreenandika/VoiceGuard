@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 import { ShieldAlert, TriangleAlert } from 'lucide-react'
 import ContactAvatar from '../components/common/ContactAvatar'
 import WarningCopy from '../components/warnings/WarningCopy'
+import useRecordFocus from '../hooks/useRecordFocus'
 import { markPreviewAlertReviewed, usePreviewHistory, useReviewedPreviewAlerts } from '../services/previewHistory'
 import { warningDetails } from '../services/securityWarnings'
 import { usePreferences } from '../services/preferences'
@@ -15,6 +16,7 @@ export default function AlertsPage() {
   const reviewed = useReviewedPreviewAlerts()
   const { showReviewedAlerts } = usePreferences()
   const [params, setParams] = useSearchParams()
+  const detail = useRecordFocus(params.get('alert'))
   const [severity, setSeverity] = useState('')
   const [category, setCategory] = useState('')
   const [date, setDate] = useState('')
@@ -58,7 +60,7 @@ export default function AlertsPage() {
             </button></li>
           })}</ul>
         </section>
-        <section className="vg-workspace-panel vg-record-detail" aria-labelledby="alert-details-heading">
+        <section ref={detail} tabIndex={-1} className="vg-workspace-panel vg-record-detail" aria-labelledby="alert-details-heading">
           <h2 id="alert-details-heading">Alert details</h2>
           <div className="vg-record-person"><ContactAvatar initials={selected.contact.initials} tone={selected.contact.tone} /><strong>{selected.contact.name}</strong></div>
           <p className="muted">{formatHistoryDate(selected.event.emitted_at)}</p>

@@ -28,12 +28,13 @@ it('opens the development preview and demonstrates accessible form states', asyn
   expect(email.hasAttribute('aria-invalid')).toBe(false)
 })
 
-it('offers a route back to system status from an unknown URL', () => {
+it('offers a route back home from an unknown URL', () => {
   window.history.replaceState(null, '', '/unknown')
   render(<App />)
 
   expect(screen.getByRole('heading', { name: 'Page unavailable' })).toBeTruthy()
-  expect(screen.getByRole('link', { name: 'Return to system status' }).getAttribute('href')).toBe('/system-status')
+  fireEvent.click(screen.getByRole('link', { name: 'Back to Home' }))
+  expect(window.location.pathname).toBe('/')
 })
 
 it('renders VoiceGuard and reports a healthy backend', async () => {

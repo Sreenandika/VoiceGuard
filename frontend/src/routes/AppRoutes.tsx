@@ -1,11 +1,12 @@
 import { lazy, Suspense } from 'react'
-import { Link, Outlet, Route, Routes } from 'react-router'
+import { Outlet, Route, Routes } from 'react-router'
 import AppLayout from '../components/layout/AppLayout'
 import LandingPage from '../pages/LandingPage'
 import LoginPage from '../pages/LoginPage'
 import RegisterPage from '../pages/RegisterPage'
 import ForgotPasswordPage from '../pages/ForgotPasswordPage'
 import SystemStatus from '../pages/SystemStatus'
+import NotFoundPage from '../pages/NotFoundPage'
 
 const DesignPreview = import.meta.env.DEV ? lazy(() => import('../pages/DesignPreview')) : null
 const CommunicationLayout = import.meta.env.DEV ? lazy(() => import('../components/layout/CommunicationLayout')) : null
@@ -18,6 +19,10 @@ const SettingsPage = import.meta.env.DEV ? lazy(() => import('../pages/SettingsP
 const CallPreviewPage = import.meta.env.DEV ? lazy(() => import('../pages/CallPreviewPage')) : null
 const CallPreviewHome = import.meta.env.DEV ? lazy(() => import('../pages/CallPreviewHome')) : null
 
+function PreviewLoading() {
+  return <div className="page"><p className="surface muted" role="status">Loading preview…</p></div>
+}
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -25,14 +30,14 @@ export default function AppRoutes() {
       <Route path="login" element={<LoginPage />} />
       <Route path="register" element={<RegisterPage />} />
       <Route path="forgot-password" element={<ForgotPasswordPage />} />
-      {CallPreviewPage && <Route element={<Suspense fallback={<p role="status">Loading call preview…</p>}><Outlet /></Suspense>}>
+      {CallPreviewPage && <Route element={<Suspense fallback={<PreviewLoading />}><Outlet /></Suspense>}>
         {CallPreviewHome && <Route path="call-preview" element={<CallPreviewHome />} />}
         <Route path="call-preview/incoming/:contactId" element={<CallPreviewPage phase="incoming" />} />
         <Route path="call-preview/outgoing/:contactId" element={<CallPreviewPage phase="outgoing" />} />
         <Route path="call-preview/active/:contactId" element={<CallPreviewPage phase="active" />} />
       </Route>}
       {CommunicationLayout && DashboardPage && <Route element={
-        <Suspense fallback={<p role="status">Loading development preview…</p>}><CommunicationLayout /></Suspense>
+        <Suspense fallback={<PreviewLoading />}><CommunicationLayout /></Suspense>
       }>
         <Route path="dashboard" element={<DashboardPage />} />
         {ContactsPage && <Route path="contacts" element={<ContactsPage />} />}
@@ -44,13 +49,10 @@ export default function AppRoutes() {
       <Route element={<AppLayout />}>
         <Route path="system-status" element={<SystemStatus />} />
         {DesignPreview && <Route path="design-preview" element={
-          <Suspense fallback={<p role="status">Loading preview…</p>}><DesignPreview /></Suspense>
+          <Suspense fallback={<PreviewLoading />}><DesignPreview /></Suspense>
         } />}
-        <Route path="*" element={<div className="page-intro">
-          <h1>Page unavailable</h1>
-          <Link className="button button--secondary" to="/system-status">Return to system status</Link>
-        </div>} />
       </Route>
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
 }

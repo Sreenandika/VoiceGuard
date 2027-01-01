@@ -19,6 +19,8 @@
 }
 .vg-call-header .brand-mark { background: #ccefe2; color: #12443d; }
 .vg-call-preview-label { color: #c1dbd8; font-size: .78rem; font-weight: 650; }
+.vg-call-header-links { display: flex; align-items: center; gap: .6rem 1rem; flex-wrap: wrap; }
+.vg-call-header-links a { font-size: .8rem; text-decoration: underline; text-underline-offset: .2em; }
 .vg-call-main { display: grid; min-width: 0; padding: 1.5rem 1rem 2.5rem; }
 .vg-call-stage-content {
   display: grid;
