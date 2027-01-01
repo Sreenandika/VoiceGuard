@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowDown, ArrowRight, AudioLines, MessageSquareWarning, Phone, ScanLine, ShieldAlert } from 'lucide-react'
+import { Link } from 'react-router'
 import Brand from '../components/common/Brand'
 import Button from '../components/common/Button'
 import CallIllustration from '../components/calls/CallIllustration'
@@ -40,7 +41,7 @@ export default function LandingPage() {
           <nav className="vg-navigation" id="landing-navigation" data-open={menuOpen} aria-label="Main navigation">
             <div className="vg-nav-links"><SectionLinks onNavigate={() => setMenuOpen(false)} /></div>
             <div className="vg-nav-actions">
-              <Button variant="secondary" aria-label="Login, coming soon" onClick={() => setNotice('Login is coming soon.')}>Login</Button>
+              <Link className="button button--secondary" to="/login">Login</Link>
               <Button aria-label="Get Started, coming soon" onClick={() => setNotice('Get Started is coming soon.')}>Get Started</Button>
             </div>
           </nav>
@@ -58,7 +59,7 @@ export default function LandingPage() {
               <Button aria-label="Get Started, coming soon" onClick={() => setNotice('Get Started is coming soon.')}>Get Started <ArrowRight size={17} aria-hidden="true" /></Button>
               <a className="button button--secondary" href="#how-it-works">See How It Works <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
-            <small className="vg-account-note">Login and account setup are coming soon.</small>
+            <small className="vg-account-note">Account setup is coming soon.</small>
           </div>
           <CallIllustration />
         </section>

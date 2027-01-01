@@ -62,7 +62,7 @@ it('reports an unavailable backend when the request fails', async () => {
   expect(await screen.findByText('Backend: Unavailable')).toBeTruthy()
 })
 
-it('shows the public landing page and explains account placeholders', () => {
+it('shows the landing page and navigates to login and back home', () => {
   render(<App />)
 
   expect(screen.getByRole('heading', { name: /Know who's.*really calling/ })).toBeTruthy()
@@ -70,8 +70,11 @@ it('shows the public landing page and explains account placeholders', () => {
   expect(screen.queryByRole('link', { name: 'Design preview' })).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Menu' }))
   expect(screen.getByRole('button', { name: 'Close' }).getAttribute('aria-expanded')).toBe('true')
-  fireEvent.click(screen.getByRole('button', { name: 'Login, coming soon' }))
-  expect(screen.getByRole('status').textContent).toContain('Login is coming soon.')
+  fireEvent.click(screen.getByRole('link', { name: 'Login' }))
+  expect(window.location.pathname).toBe('/login')
+  expect(screen.getByRole('heading', { name: 'Welcome back' })).toBeTruthy()
+  fireEvent.click(screen.getByRole('link', { name: 'Back to Home' }))
+  expect(window.location.pathname).toBe('/')
 })
 
 it('lets the user mute, end and restart the illustrative call', () => {
