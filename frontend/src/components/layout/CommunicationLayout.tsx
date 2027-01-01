@@ -1,6 +1,6 @@
-import { BellRing, History, LayoutDashboard, LogOut, Settings, Users } from 'lucide-react'
+import { BellRing, History, LayoutDashboard, LogOut, Settings, UserRound, Users } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router'
-import { previewProfile } from '../../fixtures/communicationPreview'
+import { profileInitials, usePreviewProfile } from '../../services/previewProfile'
 import Brand from '../common/Brand'
 import ContactAvatar from '../common/ContactAvatar'
 import '../../styles/communication.css'
@@ -10,6 +10,7 @@ const pendingDestinations = [
 ]
 
 export default function CommunicationLayout() {
+  const profile = usePreviewProfile()
   return (
     <div className="vg-workspace">
       <a className="skip-link" href="#workspace-content">Skip to content</a>
@@ -20,6 +21,7 @@ export default function CommunicationLayout() {
           <NavLink to="/contacts"><Users size={18} aria-hidden="true" /> Contacts</NavLink>
           <NavLink to="/history"><History size={18} aria-hidden="true" /> Call History</NavLink>
           <NavLink to="/alerts"><BellRing size={18} aria-hidden="true" /> Security Alerts</NavLink>
+          <NavLink to="/profile"><UserRound size={18} aria-hidden="true" /> Profile</NavLink>
           {pendingDestinations.map(({ label, icon: Icon }) => (
             <span key={label} aria-disabled="true" aria-label={`${label}, coming soon`} title="Coming soon">
               <Icon size={18} aria-hidden="true" /> {label}
@@ -27,8 +29,8 @@ export default function CommunicationLayout() {
           ))}
         </nav>
         <div className="vg-workspace-profile">
-          <ContactAvatar initials={previewProfile.initials} />
-          <span><strong>{previewProfile.name}</strong><small>Preview profile</small></span>
+          <ContactAvatar initials={profileInitials(profile.fullName)} imageUrl={profile.localAvatarUrl} />
+          <span><strong>{profile.fullName}</strong><small>Preview profile</small></span>
           <Link className="vg-exit-preview" to="/login" aria-label="Log out of preview" title="Log out of preview">
             <LogOut size={18} aria-hidden="true" />
           </Link>

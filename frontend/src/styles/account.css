@@ -1,0 +1,7 @@
+.vg-account-panel { max-width: 45rem; }
+.vg-profile-identity { display: flex; align-items: center; gap: .75rem; }
+.vg-profile-identity .vg-contact-avatar { width: 3.65rem; height: 3.65rem; font-size: 1rem; }
+.vg-profile-identity > div { min-width: 0; overflow-wrap: anywhere; }
+.vg-account-form { display: grid; gap: .9rem; margin-top: 1.25rem; }
+.vg-account-form input[type="file"] { height: auto; padding-block: .6rem; }
+.vg-account-form input::file-selector-button { margin-right: .55rem; color: var(--color-brand-dark); font-weight: 650; }

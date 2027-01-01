@@ -1,6 +1,6 @@
 import type { PreviewContact } from '../types/preview'
 
-export const previewProfile = { name: 'Ananya Rao', firstName: 'Ananya', initials: 'AR' }
+export const previewProfile = { id: 'local-preview', fullName: 'Ananya Rao', email: 'ananya@example.test' }
 
 export const previewContacts: PreviewContact[] = [
   { id: 'meera', name: 'Meera Nair', initials: 'MN', role: 'Project teammate', online: true, favourite: true, tone: 'mint' },

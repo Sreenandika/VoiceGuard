@@ -3,12 +3,14 @@ import { ArrowDownLeft, ArrowUpRight, BellRing, Phone, PhoneMissed, Search, Shie
 import { Link, useNavigate } from 'react-router'
 import Button from '../components/common/Button'
 import ContactAvatar from '../components/common/ContactAvatar'
-import { previewCalls, previewContacts, previewProfile, previewWarnings } from '../fixtures/communicationPreview'
+import { previewCalls, previewContacts, previewWarnings } from '../fixtures/communicationPreview'
+import { usePreviewProfile } from '../services/previewProfile'
 import type { PreviewContact } from '../types/preview'
 
 const callIcons = { Incoming: ArrowDownLeft, Outgoing: ArrowUpRight, Missed: PhoneMissed }
 
 export default function DashboardPage() {
+  const profile = usePreviewProfile()
   const [query, setQuery] = useState('')
   const [choosing, setChoosing] = useState(false)
   const navigate = useNavigate()
@@ -24,7 +26,7 @@ export default function DashboardPage() {
       <header className="vg-workspace-header">
         <div>
           <p className="vg-preview-label">Development preview</p>
-          <h1>Welcome, {previewProfile.firstName}</h1>
+          <h1>Welcome, {profile.fullName.split(/\s+/)[0]}</h1>
           <p className="muted">Your favourite contacts and recent call activity.</p>
         </div>
         <div className="button-row">

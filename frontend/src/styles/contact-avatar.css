@@ -4,3 +4,4 @@
 .vg-contact-avatar[data-tone="violet"] { background: #eee5f7; color: #624882; }
 .vg-contact-avatar i { position: absolute; right: 0; bottom: 0; width: .7rem; height: .7rem; border: 2px solid white; border-radius: 50%; background: #6c7c86; }
 .vg-contact-avatar i[data-online="true"] { background: var(--color-brand); }
+.vg-contact-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
