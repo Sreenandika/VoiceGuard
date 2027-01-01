@@ -22,3 +22,23 @@ it('declines an incoming preview and returns to the dashboard', async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Decline' }))
   expect(await screen.findByRole('heading', { name: 'Welcome, Ananya' })).toBeTruthy()
 })
+
+it('cancels an outgoing call and returns to the dashboard', async () => {
+  render(<MemoryRouter initialEntries={['/call-preview/outgoing/arjun']}><AppRoutes /></MemoryRouter>)
+  fireEvent.click(await screen.findByRole('button', { name: 'Cancel call' }))
+  expect(await screen.findByRole('heading', { name: 'Welcome, Ananya' })).toBeTruthy()
+})
+
+it.each(['declined', 'unanswered'])('shows the %s outcome without starting a call', async (outcome) => {
+  render(<MemoryRouter initialEntries={['/call-preview/outgoing/arjun']}><AppRoutes /></MemoryRouter>)
+  fireEvent.click(await screen.findByRole('button', { name: `Simulate ${outcome}` }))
+  expect(screen.getByText(`Preview call ${outcome}`)).toBeTruthy()
+  expect(screen.queryByText('Simulated call connected')).toBeNull()
+})
+
+it('simulates an answer for the selected contact', async () => {
+  render(<MemoryRouter initialEntries={['/call-preview/outgoing/diya']}><AppRoutes /></MemoryRouter>)
+  fireEvent.click(await screen.findByRole('button', { name: 'Simulate answered' }))
+  expect(await screen.findByText('Simulated call connected')).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Diya Shah' })).toBeTruthy()
+})

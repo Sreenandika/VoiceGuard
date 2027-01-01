@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { ArrowDownLeft, ArrowUpRight, BellRing, Phone, PhoneMissed, Search, ShieldOff, Star } from 'lucide-react'
+import { useNavigate } from 'react-router'
 import Button from '../components/common/Button'
 import ContactAvatar from '../components/common/ContactAvatar'
 import { previewCalls, previewContacts, previewProfile, previewWarnings } from '../fixtures/communicationPreview'
@@ -10,12 +11,12 @@ const callIcons = { Incoming: ArrowDownLeft, Outgoing: ArrowUpRight, Missed: Pho
 export default function DashboardPage() {
   const [query, setQuery] = useState('')
   const [choosing, setChoosing] = useState(false)
-  const [notice, setNotice] = useState('')
+  const navigate = useNavigate()
   const searchRef = useRef<HTMLInputElement>(null)
   const matches = previewContacts.filter((contact) => contact.name.toLowerCase().includes(query.trim().toLowerCase()))
 
   function previewCall(contact: PreviewContact) {
-    setNotice(`Calling ${contact.name} will be available when voice calling is connected.`)
+    navigate(`/call-preview/outgoing/${contact.id}`)
   }
 
   return (
@@ -48,7 +49,6 @@ export default function DashboardPage() {
           </ul> : <p className="muted">No contacts match your search.</p>
         )}
       </section>
-      <div className="vg-workspace-notice" role="status">{notice}</div>
       <div className="vg-dashboard-grid">
         <div className="vg-dashboard-column">
           <section className="vg-workspace-panel" aria-labelledby="favourites-title">

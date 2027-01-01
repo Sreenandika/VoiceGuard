@@ -2,8 +2,19 @@ import { Link, useNavigate, useParams } from 'react-router'
 import ActiveCall from '../components/calls/ActiveCall'
 import CallLayout from '../components/calls/CallLayout'
 import IncomingCall from '../components/calls/IncomingCall'
+import OutgoingCall from '../components/calls/OutgoingCall'
 import { previewContacts } from '../fixtures/communicationPreview'
-import type { CallPhase } from '../types/calls'
+import useOutgoingPreview from '../hooks/useOutgoingPreview'
+import type { CallParticipant, CallPhase } from '../types/calls'
+
+function OutgoingPreview({ participant, onAnswer, onLeave }: {
+  participant: CallParticipant
+  onAnswer: () => void
+  onLeave: () => void
+}) {
+  const { status, simulate } = useOutgoingPreview(onAnswer)
+  return <OutgoingCall participant={participant} status={status} onCancel={onLeave} onSimulate={simulate} />
+}
 
 export default function CallPreviewPage({ phase }: { phase: CallPhase }) {
   const { contactId } = useParams()
@@ -18,10 +29,13 @@ export default function CallPreviewPage({ phase }: { phase: CallPhase }) {
     </section></CallLayout>
   }
 
+  const answer = () => navigate(`/call-preview/active/${participant.id}`, { replace: true })
+
   return (
     <CallLayout>
       {phase === 'incoming' ? <IncomingCall participant={participant}
-        onAccept={() => navigate(`/call-preview/active/${participant.id}`, { replace: true })} onDecline={leave} />
+        onAccept={answer} onDecline={leave} /> : phase === 'outgoing'
+        ? <OutgoingPreview key={participant.id} participant={participant} onAnswer={answer} onLeave={leave} />
         : <ActiveCall participant={participant} onEnd={leave} />}
     </CallLayout>
   )

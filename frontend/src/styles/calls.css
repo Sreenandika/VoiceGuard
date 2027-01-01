@@ -55,6 +55,11 @@
 .vg-call-controls .vg-call-danger:hover { background: #8b2637; }
 .vg-call-controls .vg-call-accept { background: #087568; border-color: #68bfa9; }
 .vg-call-controls .vg-call-accept:hover { background: #075c52; }
+.vg-call-dev { width: 100%; margin-top: 1rem; padding: .75rem; border: 1px dashed #577580; border-radius: .75rem; }
+.vg-call-dev legend { padding-inline: .4rem; color: #c1dbd8; font-size: .8rem; font-weight: 650; }
+.vg-call-dev > div { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
+.vg-call-dev .button--secondary { background: #203646; border-color: #54717e; color: #e9f5f3; }
+.vg-call-dev .button--secondary:hover { background: #314e5f; }
 @media (max-width: 600px) {
   .vg-call-main { padding-top: 1rem; }
   .vg-call-portrait { width: 7.5rem; height: 7.5rem; }

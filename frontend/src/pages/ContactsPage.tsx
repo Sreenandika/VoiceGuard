@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Phone, Search, Star, Users } from 'lucide-react'
+import { useNavigate } from 'react-router'
 import Button from '../components/common/Button'
 import ContactAvatar from '../components/common/ContactAvatar'
 import { previewContacts } from '../fixtures/communicationPreview'
@@ -16,11 +17,15 @@ export default function ContactsPage() {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<keyof typeof filters>('all')
   const [selectedId, setSelectedId] = useState<string>()
-  const [callContact, setCallContact] = useState<PreviewContact>()
+  const navigate = useNavigate()
 
   const search = query.trim().toLowerCase()
   const matches = previewContacts.filter((contact) => contact.name.toLowerCase().includes(search) && filters[filter](contact))
   const selected = matches.find((contact) => contact.id === selectedId) ?? matches[0]
+
+  function previewCall(contact: PreviewContact) {
+    navigate(`/call-preview/outgoing/${contact.id}`)
+  }
 
   return (
     <>
@@ -47,9 +52,6 @@ export default function ContactsPage() {
           </select>
         </label>
       </div>
-      <div className="vg-workspace-notice" role="status">
-        {callContact && `Calling ${callContact.name} will be available when voice calling is connected.`}
-      </div>
       {selected ? <div className="vg-contacts-grid">
         <section className="vg-workspace-panel" aria-labelledby="contact-list-title">
           <h2 id="contact-list-title">Contact list</h2>
@@ -62,7 +64,7 @@ export default function ContactsPage() {
                   <small>{contact.online ? 'Online' : 'Offline'}{contact.favourite && ' · Favourite'}</small>
                 </span>
               </button>
-              <Button variant="secondary" onClick={() => setCallContact(contact)} aria-label={`Call ${contact.name}`}>
+              <Button variant="secondary" onClick={() => previewCall(contact)} aria-label={`Call ${contact.name}`}>
                 <Phone size={16} aria-hidden="true" />
               </Button>
             </li>)}
@@ -77,7 +79,7 @@ export default function ContactsPage() {
             <div><dt>Availability</dt><dd>{selected.online ? 'Online' : 'Offline'}</dd></div>
             {selected.favourite && <div><dt>Contact list</dt><dd><Star size={14} aria-hidden="true" /> Favourite</dd></div>}
           </dl>
-          <Button onClick={() => setCallContact(selected)}><Phone size={16} aria-hidden="true" /> Call</Button>
+          <Button onClick={() => previewCall(selected)}><Phone size={16} aria-hidden="true" /> Call</Button>
         </section>
       </div> : <section className="vg-workspace-panel vg-contacts-empty">
         <Users size={24} aria-hidden="true" />

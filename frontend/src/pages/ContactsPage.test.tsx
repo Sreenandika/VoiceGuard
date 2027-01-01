@@ -36,5 +36,6 @@ it('opens contacts from the dashboard and previews a call for the selected perso
   const details = screen.getByRole('region', { name: 'Contact details' })
   expect(within(details).getByRole('heading', { name: 'Rohan Iyer' })).toBeTruthy()
   fireEvent.click(within(details).getByRole('button', { name: 'Call' }))
-  expect(screen.getByRole('status').textContent).toContain('Calling Rohan Iyer will be available')
+  expect(await screen.findByRole('region', { name: 'Outgoing call' })).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Rohan Iyer' })).toBeTruthy()
 })
