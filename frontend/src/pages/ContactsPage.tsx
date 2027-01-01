@@ -1,0 +1,90 @@
+import { useState } from 'react'
+import { Phone, Search, Star, Users } from 'lucide-react'
+import { useNavigate } from 'react-router'
+import Button from '../components/common/Button'
+import ContactAvatar from '../components/common/ContactAvatar'
+import { searchPreviewContacts } from '../services/previewDirectory'
+import type { DirectoryContact } from '../types/contacts'
+
+const filters = {
+  all: () => true,
+  favourites: (contact: DirectoryContact) => contact.favourite,
+  online: (contact: DirectoryContact) => contact.online,
+  offline: (contact: DirectoryContact) => !contact.online,
+}
+
+export default function ContactsPage() {
+  const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<keyof typeof filters>('all')
+  const [selectedId, setSelectedId] = useState<string>()
+  const navigate = useNavigate()
+
+  const matches = searchPreviewContacts(query).filter(filters[filter])
+  const selected = matches.find((contact) => contact.id === selectedId) ?? matches[0]
+
+  function previewCall(contact: DirectoryContact) {
+    navigate(`/call-preview/outgoing/${contact.id}`)
+  }
+
+  return (
+    <>
+      <header className="vg-workspace-header">
+        <div><p className="vg-preview-label">Development preview</p><h1>Contacts</h1>
+          <p className="muted">Find people to call and see their preview availability.</p>
+        </div>
+      </header>
+      <div className="vg-contact-tools">
+        <div className="vg-workspace-search">
+          <label htmlFor="contacts-search">Search contacts</label>
+          <div className="vg-search-box">
+            <Search size={18} aria-hidden="true" />
+            <input id="contacts-search" type="search" placeholder="Search by name" value={query}
+              onChange={(event) => setQuery(event.currentTarget.value)} />
+          </div>
+        </div>
+        <label className="vg-contact-filter" htmlFor="contacts-filter">Filter contacts
+          <select id="contacts-filter" value={filter} onChange={(event) => setFilter(event.currentTarget.value as keyof typeof filters)}>
+            <option value="all">All contacts</option>
+            <option value="favourites">Favourites</option>
+            <option value="online">Online</option>
+            <option value="offline">Offline</option>
+          </select>
+        </label>
+      </div>
+      {selected ? <div className="vg-contacts-grid">
+        <section className="vg-workspace-panel" aria-labelledby="contact-list-title">
+          <h2 id="contact-list-title">Contact list</h2>
+          <ul className="vg-contact-list">
+            {matches.map((contact) => <li key={contact.id}>
+              <button type="button" className="vg-contact-select" aria-pressed={selected.id === contact.id}
+                onClick={() => setSelectedId(contact.id)}>
+                <ContactAvatar initials={contact.initials} tone={contact.tone} online={contact.online} />
+                <span><strong>{contact.name}</strong>{' '}
+                  <small>{contact.online ? 'Online' : 'Offline'}{contact.favourite && ' · Favourite'}</small>
+                </span>
+              </button>
+              <Button variant="secondary" onClick={() => previewCall(contact)} aria-label={`Call ${contact.name}`}>
+                <Phone size={16} aria-hidden="true" />
+              </Button>
+            </li>)}
+          </ul>
+        </section>
+        <section className="vg-workspace-panel vg-contact-detail" aria-labelledby="contact-details-title">
+          <h2 id="contact-details-title">Contact details</h2>
+          <ContactAvatar initials={selected.initials} tone={selected.tone} online={selected.online} />
+          <h3>{selected.name}</h3>
+          <dl>
+            <div><dt>Connection</dt><dd>{selected.role}</dd></div>
+            <div><dt>Availability</dt><dd>{selected.online ? 'Online' : 'Offline'}</dd></div>
+            {selected.favourite && <div><dt>Contact list</dt><dd><Star size={14} aria-hidden="true" /> Favourite</dd></div>}
+          </dl>
+          <Button onClick={() => previewCall(selected)}><Phone size={16} aria-hidden="true" /> Call</Button>
+        </section>
+      </div> : <section className="vg-workspace-panel vg-contacts-empty">
+        <Users size={24} aria-hidden="true" />
+        <h2>No contacts found</h2><p>Try another name or change the filter.</p>
+        <Button variant="secondary" onClick={() => { setQuery(''); setFilter('all') }}>Clear search and filters</Button>
+      </section>}
+    </>
+  )
+}

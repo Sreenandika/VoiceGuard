@@ -1,0 +1,74 @@
+html:has(.vg-landing) { scroll-behavior: smooth; }
+.vg-landing { background: var(--vg-page); }
+.vg-container { width: min(100% - 3rem, 75rem); margin-inline: auto; }
+.vg-header { position: relative; background: var(--vg-surface); border-bottom: 1px solid var(--color-line); }
+.vg-header-inner, .vg-footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+.vg-navigation { display: flex; align-items: center; flex: 1; }
+.vg-nav-links, .vg-nav-actions, .vg-footer nav, .vg-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.vg-nav-links { margin-inline: auto; gap: clamp(1rem, 3vw, 2.25rem); }
+.vg-nav-links a, .vg-footer nav a { color: var(--color-muted); font-size: .875rem; font-weight: 600; }
+.vg-nav-links a:hover, .vg-footer nav a:hover { color: var(--color-brand-dark); text-decoration: underline; text-underline-offset: .25em; }
+.vg-header .vg-menu-toggle { display: none; }
+.vg-hero { display: grid; grid-template-columns: 1fr .95fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3rem, 6vw, 6rem); }
+.vg-hero h1 { font-size: clamp(3.2rem, 6vw, 5.85rem); letter-spacing: -.073em; line-height: .99; font-weight: 700; }
+.vg-hero-copy > p { max-width: 31rem; margin-block: 1.55rem 1.8rem; color: var(--color-muted); font-size: clamp(1rem, 1.8vw, 1.18rem); line-height: 1.65; }
+.vg-hero-actions .button { min-height: 3rem; }
+.vg-call-stage { min-width: 0; border: 1px solid #c9e0d8; border-radius: 1.5rem; padding: clamp(.7rem, 2.5vw, 1.5rem); background-color: #e8f3ef; background-image: linear-gradient(#1c675309 1px, transparent 1px), linear-gradient(90deg, #1c675309 1px, transparent 1px); background-size: 22px 22px; }
+.vg-call-caption, .vg-call-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .75rem; font-weight: 650; }
+.vg-call-caption { color: #2f5952; margin-bottom: .75rem; }
+.vg-call-caption > span:first-child, .vg-call-top > span:first-child { display: inline-flex; align-items: center; gap: .45rem; }
+.vg-call-card { padding: .9rem clamp(.8rem, 2.6vw, 1.45rem) 1rem; border-radius: 1rem; background: #122838; color: #f3faf8; box-shadow: 0 12px 28px #183b3922; }
+.vg-call-top { color: #bed5db; font-variant-numeric: tabular-nums; }
+.vg-call-top i { width: .45rem; height: .45rem; border-radius: 50%; background: #7ce0c1; }
+.vg-caller { display: grid; justify-items: center; gap: .4rem; margin-top: .7rem; }
+.vg-avatar { width: 3.65rem; height: 3.65rem; }
+.vg-caller strong { font-size: .95rem; }
+.vg-waveform { display: block; width: 100%; height: 3.25rem; margin-block: .25rem; }
+.vg-waveform line { stroke: #71dbbf; stroke-width: 3; stroke-linecap: round; transition: opacity .2s; }
+.vg-waveform[data-quiet="true"] line { opacity: .25; }
+.vg-call-actions { display: flex; justify-content: center; gap: .65rem; }
+.vg-call-actions button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid #41616f; border-radius: 50%; background: #263f4e; cursor: pointer; }
+.vg-call-actions button:hover, .vg-call-actions button[aria-pressed="true"] { background: #3c5967; }
+.vg-call-actions button.vg-hangup { background: #ac3542; border-color: #ac3542; }
+.vg-call-actions button.vg-hangup:hover { background: #942a36; }
+.vg-call-actions button:focus-visible { outline-color: #9de7d4; }
+.vg-call-actions button:disabled { opacity: .45; cursor: default; }
+.vg-example { margin-top: .8rem; border: 1px solid #d4e4df; border-radius: .85rem; overflow: hidden; background: var(--vg-surface); }
+.vg-analysis, .vg-warning { display: flex; align-items: center; gap: .55rem; padding: .55rem .75rem; font-size: .75rem; }
+.vg-analysis { color: var(--color-brand-dark); font-weight: 650; }
+.vg-analysis > span:last-child { margin-left: auto; color: var(--color-muted); font-weight: 500; text-align: right; }
+.vg-warning { align-items: flex-start; background: #fff3dd; color: #713f12; }
+.vg-warning svg, .vg-analysis svg { flex-shrink: 0; }
+.vg-warning p { margin-top: .14rem; }
+.vg-features { background: var(--vg-surface); border-block: 1px solid var(--color-line); }
+.vg-section { padding-block: clamp(2.75rem, 6vw, 5.5rem); }
+.vg-section h2 { font-size: clamp(1.8rem, 3.8vw, 2.85rem); letter-spacing: -.045em; margin-bottom: 1.8rem; }
+.vg-feature-list, .vg-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+.vg-feature-list li, .vg-steps li { border-top: 1px solid var(--color-line); padding-top: 1.35rem; }
+.vg-steps { list-style: decimal; list-style-position: inside; }
+.vg-steps li::marker { color: var(--color-brand-dark); font-weight: 700; }
+.vg-feature-icon { display: inline-grid; width: 2.75rem; height: 2.75rem; place-items: center; margin-bottom: .7rem; border-radius: .65rem; background: var(--color-brand-soft); color: var(--color-brand-dark); vertical-align: middle; }
+.vg-feature-list h3, .vg-steps h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .35rem; }
+.vg-feature-list p, .vg-steps p { max-width: 29ch; color: var(--color-muted); line-height: 1.55; }
+.vg-footer { border-top: 1px solid var(--color-line); background: var(--vg-surface); }
+.vg-footer nav { gap: 1.1rem; }
+
+@media (max-width: 760px) {
+  .vg-container { width: calc(100% - 2rem); }
+  .vg-header-inner { flex-wrap: wrap; }
+  .vg-header .vg-menu-toggle { display: inline-flex; }
+  .vg-navigation { display: none; flex-basis: 100%; align-items: stretch; flex-direction: column; gap: 1rem; }
+  .vg-navigation[data-open="true"] { display: flex; }
+  .vg-nav-links { margin: 0; flex-direction: column; align-items: stretch; gap: 0; }
+  .vg-nav-links a { padding-block: .7rem; }
+  .vg-hero { grid-template-columns: 1fr; }
+  .vg-hero h1 { font-size: clamp(2.8rem, 9vw, 4.6rem); }
+  .vg-hero-break { display: none; }
+  .vg-call-stage { max-width: 33rem; width: 100%; justify-self: center; }
+  .vg-feature-list, .vg-steps { grid-template-columns: 1fr; gap: 1.25rem; }
+  .vg-footer-inner { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.vg-landing) { scroll-behavior: auto; }
+  .vg-waveform line { transition: none; }
+}
